@@ -1,5 +1,5 @@
 ---
-title: "Acheter un MES ou construire son outil : ce qu'un POC de trois semaines a permis de trancher"
+title: "Acheter un MES ou construire son outil : ce qu'un POC de trois semaines change à la décision"
 description: "Un logiciel du marché ou une solution développée en interne ? Les plus et les moins de chaque option, l'effet de l'IA sur le coût du sur-mesure, et l'écart entre ce qu'attendent les métiers et ce qu'attend un CODIR."
 date: "2026-12-15"
 tags: ["gestion-de-projet", "poc", "aide-à-la-décision", "mes", "ia", "retour-experience"]
@@ -17,10 +17,7 @@ d'entreprises se posent un jour : **acheter un logiciel du marché ou construire
 
 Dans notre cas, le logiciel du marché, c'était un **MES** (_Manufacturing Execution System_),
 un logiciel de pilotage de production. Le même cahier des charges de quarante pages avait été
-envoyé à des éditeurs. En face, une solution développée en interne : ce qui est devenu
-**SteriBOP**.
-
-{/* À préciser : je présente SteriBOP comme la solution retenue, d'après ton CV (« pilotage de SteriBOP depuis le POC »). Confirme que c'est bien le choix final, et si tu peux le dire publiquement. */}
+envoyé à des éditeurs. En face, une solution développée en interne.
 
 ## Ce que le MES apporte
 
@@ -60,17 +57,17 @@ l'absence de ressaisie entre deux logiciels. Sur le POC, ces exigences étaient 
 automatiquement à chaque push. Un éditeur ne les aurait jamais traitées avec ce niveau de
 priorité, parce qu'elles sont les nôtres et pas celles de ses autres clients.
 
-Le gros inconvénient, il faut l'assumer : **le coût est plus important**. Le développement
-n'est que le début. Il faut ensuite maintenir, corriger, faire évoluer, héberger, sécuriser.
+Le gros inconvénient, sur le papier : **le coût**. Le développement n'est que le début. Il faut ensuite maintenir, corriger, faire évoluer, héberger, sécuriser.
 Et quand l'équipe est petite, il y a un risque de dépendance aux personnes : si celui qui
 connaît le code s'en va, le savoir part avec lui.
 
-{/* À préciser : un ordre de grandeur de l'écart de coût, même qualitatif (« deux fois plus cher sur trois ans » par exemple), si c'est publiable. */}
+Dans notre cas pourtant, **les coûts des deux options se sont révélés assez proches**. La
+raison tient en une phrase : le prix du code est en chute libre, grâce à des modèles d'IA
+performants. C'est ce qui a le plus bougé ces dernières années, et ça mérite qu'on s'y arrête.
 
 ## Ce que l'IA change dans l'équation
 
-C'est le point qui a le plus bougé ces dernières années. **L'IA fait baisser le coût de
-construction.** Un POC fonctionnel, conforme au scénario du cahier des charges, en trois
+**L'IA fait baisser le coût de construction.** Un POC fonctionnel, conforme au scénario du cahier des charges, en trois
 semaines : sans assistance IA, ce délai n'aurait pas été tenable.
 
 Mais il faut être précis sur ce que l'IA change, et ce qu'elle ne change pas :
@@ -110,6 +107,26 @@ Montrer aux métiers un outil qui tourne sur leur scénario réel, et donner à 
 éléments concrets plutôt que des promesses commerciales. Sur ce point, trois semaines de
 développement ont pesé plus lourd que n'importe quelle présentation.
 
+## Ce que le POC ne tranche pas seul
+
+Un POC répond à la question technique : peut-on le faire, et est-ce que ça tient l'usage réel ?
+Il ne répond pas à tout. Deux sujets m'occupent autant que le code.
+
+**Les envies et les freins internes.** Un projet structurant pour l'entreprise suscite de
+l'enthousiasme chez certains et de l'inquiétude chez d'autres : changer d'habitudes, craindre la
+charge de travail, tenir aux outils existants. Les ignorer, c'est s'assurer une adoption
+difficile, quelle que soit la qualité du logiciel. C'est du travail de conduite du changement,
+et il commence avant la première ligne de code.
+
+**Une baseline mouvante.** Une question reste ouverte et change tout le calcul : l'outil
+restera-t-il à usage interne, ou deviendra-t-il un produit à vendre ? Dans le premier cas, c'est
+un outil de production à amortir. Dans le second, c'est un actif, avec d'autres exigences :
+plusieurs clients, du support, de la documentation, de la conformité. On ne construit ni avec la
+même architecture ni avec le même budget pour l'un ou pour l'autre.
+
+Si je ne devais retenir qu'une chose : figer la baseline le plus tôt possible, ou au moins dire
+clairement qu'elle ne l'est pas, pour que chaque choix soit pris en connaissance de cause.
+
 ## La grille que je réutiliserais
 
 Si je devais refaire l'exercice demain, je poserais ces questions, dans cet ordre :
@@ -122,8 +139,9 @@ Si je devais refaire l'exercice demain, je poserais ces questions, dans cet ordr
    sans fin sur des hypothèses.
 5. **Les métiers et la direction ont-ils vu la même chose ?** Une décision prise sur deux
    visions différentes du projet se paie plus tard.
+6. **L'outil restera-t-il interne, ou sera-t-il vendu ?** Tant que la réponse n'est pas
+   claire, dites-le : chaque choix d'architecture en dépend.
 
-{/* À préciser : ce que tu referais autrement, maintenant que le POC est livré ; c'était la question laissée ouverte dans le premier article. */}
 
 Si tu as déjà eu à trancher entre acheter et construire, je suis curieux de savoir ce qui a
 fait pencher la balance : [écris-moi](/contact).

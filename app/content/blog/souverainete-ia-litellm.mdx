@@ -59,7 +59,10 @@ Ce qui compte, ce n'est pas l'adresse du data center. Ce sont quatre questions :
 | Qui fixe la conservation ? | Nous | OpenAI, selon l'offre souscrite |
 | Qui voit qui a envoyé quoi ? | Nous, dans nos journaux | Au mieux, l'administrateur de l'abonnement |
 
-{/* À préciser : quelle offre a été évaluée (ChatGPT Team, Enterprise, API) ? Les conditions de conservation et d'entraînement varient selon l'offre ; je reste volontairement général. */}
+Nous avons évalué l'offre **ChatGPT Team**. OpenAI s'engage à ne pas entraîner ses modèles
+sur les données de ses offres professionnelles : c'est un vrai progrès, et il faut le dire. Mais
+ça ne change rien aux trois autres lignes du tableau : la donnée est toujours traitée par
+OpenAI, sous ses conditions.
 
 ## Et l'argument se retourne
 
@@ -103,17 +106,31 @@ Ce qu'elle nous apporte, c'est la **gestion fine des utilisateurs** :
 - **Un budget par utilisateur.** Les coûts sont plafonnés et suivis personne par personne, au
   lieu d'une facture globale qu'on découvre en fin de mois.
 - **Un routage par usage.** Les demandes qui touchent des données sensibles partent vers un
-  **modèle open source hébergé chez nous** ; les usages génériques peuvent aller vers un grand
+  **modèle open source servi en Europe**, chez nous ou chez un hébergeur européen ; les usages
+  génériques peuvent aller vers un grand
   fournisseur, sous contrat entreprise. L'utilisateur garde une seule interface.
 - **Des journaux qui nous appartiennent.** La trace des usages reste de notre côté, ce qui rend
   possible une vraie gouvernance : savoir ce qui est utilisé, pour quoi, et ajuster.
 
-{/* À préciser : quel modèle open source a été testé, sur quelle machine, et avec quel résultat ? Un chiffre (latence, qualité perçue) rendrait cette section beaucoup plus forte. */}
+Côté modèles, nous avons testé deux pistes :
 
-Un modèle open source récent ne vaut pas le meilleur modèle commercial sur tout. Mais pour
-résumer un compte rendu, reformuler un courriel ou interroger une documentation interne, il
-suffit largement. Et pour ces usages-là, ne pas faire sortir la donnée vaut bien quelques
-points de qualité.
+- **Mistral**, avec Ministral et Mistral 4 via l'API. Les coûts semblent tendre vers **deux à
+  trois fois moins cher** que GPT. Avec une nuance honnête : OpenAI mène une politique tarifaire
+  très agressive pour installer son modèle, et la comparaison de prix bouge vite.
+- **DeepSeek hébergé chez Scaleway.** Un modèle open source servi par un hébergeur français :
+  le prix est convaincant, et la gouvernance des données est celle de Scaleway, à un tarif très
+  avantageux.
+
+Ce second cas illustre bien la distinction du début. **L'origine d'un modèle et le chemin de la
+donnée sont deux questions différentes.** Les poids d'un modèle open source sont publics : quand
+Scaleway le fait tourner, c'est Scaleway qui traite les requêtes, sous contrat européen, et rien
+ne repart chez le concepteur du modèle. Là encore, ce qui compte n'est pas l'étiquette, mais qui
+traite la donnée et sous quel contrat.
+
+Un modèle open source ne vaut pas le meilleur modèle commercial sur tout. Mais pour résumer un
+compte rendu, reformuler un courriel ou interroger une documentation interne, il suffit
+largement. Et pour ces usages-là, garder la donnée sous un contrat européen maîtrisé vaut bien
+quelques points de qualité.
 
 <Note>
   L'étude présentée au CODIR comparait les options de déploiement : tout auto-hébergé, ou
