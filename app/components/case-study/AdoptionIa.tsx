@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 import { QuickLinks, type QuickLink } from "~/components/QuickLinks"
+import { OptionsTable } from "./OptionsTable"
 
 const DEMO_URL = "https://github.com/antikkorps/ownGPT"
 
@@ -8,24 +9,6 @@ const LINKS: QuickLink[] = [
   { to: "/projets", label: "Voir", title: "Toutes les réalisations" },
   { to: "/blog/souverainete-ia-litellm", label: "Lire", title: "L'article sur la souveraineté" },
   { to: "/contact", label: "Discuter", title: "Me contacter" },
-]
-
-const OPTIONS = [
-  {
-    name: "Abonnement ChatGPT Team",
-    pros: "Un fournisseur, une facture, rien à exploiter.",
-    cons: "Données traitées par OpenAI ; coût fixe par siège, quel que soit l'usage.",
-  },
-  {
-    name: "Hybride derrière une passerelle",
-    pros: "Comptes nominatifs, budgets, routage par usage, modèles interchangeables.",
-    cons: "Un serveur à exploiter, quelques heures de maintenance par mois.",
-  },
-  {
-    name: "Tout auto-hébergé",
-    pros: "Aucune donnée ne sort.",
-    cons: "Matériel coûteux, modèles moins performants, exploitation lourde.",
-  },
 ]
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -37,39 +20,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function OptionsTable() {
-  return (
-    <table className="w-full text-left text-[15px]">
-      <thead className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-        <tr>
-          <th className="py-2 pr-4 font-medium">Option</th>
-          <th className="py-2 pr-4 font-medium">Pour</th>
-          <th className="py-2 font-medium">Contre</th>
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
-        {OPTIONS.map((o) => (
-          <tr key={o.name} className="align-top">
-            <th
-              scope="row"
-              className="py-3 pr-4 font-medium text-neutral-900 dark:text-neutral-100"
-            >
-              {o.name}
-            </th>
-            <td className="py-3 pr-4">{o.pros}</td>
-            <td className="py-3">{o.cons}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )
-}
-
 function DemonstratorSection() {
   return (
     <Section title="Le démonstrateur">
       <p>
-        Pour que la direction juge sur pièce, j&apos;ai construit un{" "}
+        Pour rendre l&apos;option hybride concrète, j&apos;ai construit un{" "}
         <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="link-accent">
           démonstrateur hybride
         </a>
@@ -91,7 +46,7 @@ function DemonstratorSection() {
           les outils capables d&apos;exécuter du code sur le serveur sont réservés aux
           administrateurs.
         </li>
-        <li>Mistral et Scaleway en fournisseurs, les autres désactivés.</li>
+        <li>Fournisseurs activés : Mistral et Scaleway.</li>
       </ul>
     </Section>
   )
@@ -121,12 +76,23 @@ export function AdoptionIaCaseStudy() {
 function CaseStudyBody() {
   return (
     <>
+      <ContextAndOptions />
+      <DemonstratorSection />
+      <CostAndDecision />
+      <Takeaways />
+    </>
+  )
+}
+
+function ContextAndOptions() {
+  return (
+    <>
       <Section title="Le contexte">
         <p>
           Une entreprise du secteur de la santé, une trentaine d&apos;utilisateurs concernés, et des
-          usages de l&apos;IA générative qui se développaient déjà, souvent sur des comptes
-          personnels. Ma mission : proposer un cadre pour l&apos;adoption, du choix des modèles à la
-          gouvernance des usages, et le présenter au CODIR et à la responsable cybersécurité.
+          usages de l&apos;IA générative à encadrer. Ma mission : proposer un cadre pour
+          l&apos;adoption, du choix des modèles à la gouvernance des usages, et le présenter au
+          CODIR et à la responsable cybersécurité.
         </p>
       </Section>
       <Section title="Les options étudiées">
@@ -140,7 +106,13 @@ function CaseStudyBody() {
           .
         </p>
       </Section>
-      <DemonstratorSection />
+    </>
+  )
+}
+
+function CostAndDecision() {
+  return (
+    <>
       <Section title="Le coût">
         <p>
           Hors infrastructure, j&apos;estime l&apos;option hybride à environ{" "}
@@ -157,23 +129,28 @@ function CaseStudyBody() {
           exploitation, c&apos;est un vrai avantage pour une structure de cette taille.
         </p>
       </Section>
-      <Section title="Ce que j'en retiens">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            <strong>La simplicité est un critère à part entière</strong>, pas un détail : elle doit
-            figurer dans la grille dès le départ, au même titre que le coût et la souveraineté.
-          </li>
-          <li>
-            <strong>Un démonstrateur qui tourne vaut mieux qu&apos;un schéma.</strong> Il a permis à
-            la direction de juger sur pièce plutôt que sur des promesses.
-          </li>
-          <li>
-            <strong>Le travail reste utile.</strong> Les règles de gouvernance (comptes nominatifs,
-            données autorisées) s&apos;appliquent aussi à un abonnement, et l&apos;option hybride
-            reste prête si les volumes ou les exigences changent.
-          </li>
-        </ul>
-      </Section>
     </>
+  )
+}
+
+function Takeaways() {
+  return (
+    <Section title="Ce que j'en retiens">
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <strong>La simplicité est un critère à part entière</strong>, pas un détail : elle doit
+          figurer dans la grille dès le départ, au même titre que le coût et la souveraineté.
+        </li>
+        <li>
+          <strong>Un démonstrateur qui tourne vaut mieux qu&apos;un schéma.</strong> Il montre ce
+          qu&apos;une option demande vraiment, y compris à exploiter.
+        </li>
+        <li>
+          <strong>Le travail reste utile.</strong> Les règles de gouvernance (comptes nominatifs,
+          données autorisées) valent aussi pour un abonnement, et le démonstrateur reste disponible
+          si les besoins évoluent.
+        </li>
+      </ul>
+    </Section>
   )
 }

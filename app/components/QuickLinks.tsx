@@ -28,7 +28,9 @@ function QuickLinkCard({ to, label, title }: QuickLink) {
       className="group flex items-center justify-between rounded-lg border border-neutral-200 px-4 py-3 transition-colors hover:border-[#2563eb] dark:border-neutral-800 dark:hover:border-[#60a5fa]"
     >
       <div>
-        <p className="text-xs uppercase tracking-wider text-neutral-500">{label}</p>
+        <p className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+          {label}
+        </p>
         <p className="mt-1 text-sm font-medium text-neutral-900 dark:text-neutral-100">{title}</p>
       </div>
       <ArrowRight

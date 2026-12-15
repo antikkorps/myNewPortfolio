@@ -32,7 +32,7 @@ export const achievements: Achievement[] = [
     role: "Pilotage de l'adoption : choix des modèles, création des workflows, étude et présentation des options de déploiement.",
     stakeholders: "CODIR, responsable cybersécurité, une trentaine d'utilisateurs.",
     result:
-      "Étude et démonstrateur hybride (passerelle LiteLLM, comptes nominatifs, budgets par utilisateur) présentés au CODIR.",
+      "Étude présentée au CODIR, et démonstrateur hybride réalisé : passerelle LiteLLM, comptes nominatifs, budgets par utilisateur.",
     caseStudy: "/projets/adoption-ia",
   },
   {

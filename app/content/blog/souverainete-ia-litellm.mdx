@@ -100,7 +100,7 @@ La réponse que j'ai proposée tient en une architecture **hybride** avec un poi
 [LiteLLM](https://www.litellm.ai/), une passerelle open source qui expose une API unique devant
 plusieurs fournisseurs de modèles, commerciaux comme auto-hébergés.
 
-Ce qu'elle nous apporte, c'est la **gestion fine des utilisateurs** :
+Ce qu'elle apporte, c'est la **gestion fine des utilisateurs** :
 
 - **Des comptes nominatifs.** Chaque utilisateur a sa propre clé. On sait qui utilise quoi, et
   on peut retirer un accès sans toucher aux autres.
@@ -108,10 +108,10 @@ Ce qu'elle nous apporte, c'est la **gestion fine des utilisateurs** :
   lieu d'une facture globale qu'on découvre en fin de mois.
 - **Un routage par usage.** Les demandes qui touchent des données sensibles partent vers un
   **modèle open source servi en Europe**, chez nous ou chez un hébergeur européen ; les usages
-  génériques peuvent aller vers un grand
-  fournisseur, sous contrat entreprise. L'utilisateur garde une seule interface.
-- **Des journaux qui nous appartiennent.** La trace des usages reste de notre côté, ce qui rend
-  possible une vraie gouvernance : savoir ce qui est utilisé, pour quoi, et ajuster.
+  génériques peuvent aller vers un grand fournisseur, sous contrat entreprise. L'utilisateur
+  garde une seule interface.
+- **Des journaux qui restent chez soi.** La trace des usages reste du côté de l'entreprise, ce
+  qui rend possible une vraie gouvernance : savoir ce qui est utilisé, pour quoi, et ajuster.
 
 Côté modèles, nous avons testé deux pistes :
 
