@@ -96,4 +96,21 @@ test.describe("Positioning", () => {
     const xml = await (await request.get("/sitemap.xml")).text()
     expect(xml).toMatch(/blog\/mon-parcours<\/loc>\s*<lastmod>2026-12-15/)
   })
+
+  test("projects name SteriBOP, IQON and Docta-nm", async ({ page }) => {
+    await page.goto("/projets")
+    const main = page.getByRole("main")
+    await expect(main.getByRole("heading", { level: 3, name: /SteriBOP/ })).toBeVisible()
+    await expect(main.getByRole("heading", { level: 3, name: /^IQON/ })).toBeVisible()
+    await expect(main.getByRole("heading", { level: 3, name: "Docta-nm" })).toBeVisible()
+    await expect(main.getByText("LMS Monorepo")).toHaveCount(0)
+  })
+
+  test("about page carries the credentials recruiters search for", async ({ page }) => {
+    await page.goto("/a-propos")
+    const main = page.getByRole("main")
+    for (const term of ["SKEMA", "RNCP", "AMOA", "recette", "comité de pilotage", "IQON"]) {
+      await expect(main, term).toContainText(term)
+    }
+  })
 })

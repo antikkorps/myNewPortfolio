@@ -24,10 +24,10 @@ function CareerParagraphs() {
   return (
     <>
       <p>
-        Mon parcours n&apos;est pas linéaire, et c&apos;est ce qui fait ma valeur. École de
-        commerce, puis <Strong>16 ans de management et de relation client</Strong> : direction
-        d&apos;une entreprise de 10 salariés, management d&apos;équipes jusqu&apos;à 10 personnes,
-        animation d&apos;un réseau de prestataires sur 25 départements.
+        Mon parcours n&apos;est pas linéaire, et c&apos;est ce qui fait ma valeur. École de commerce
+        (SKEMA Business School), puis <Strong>16 ans de management et de relation client</Strong> :
+        direction d&apos;une entreprise de 10 salariés, management d&apos;équipes jusqu&apos;à 10
+        personnes, animation d&apos;un réseau de prestataires sur 25 départements.
       </p>
       <p>
         En <Strong>2018</Strong>, reconversion vers le logiciel métier. Pendant six ans dans un
@@ -35,13 +35,26 @@ function CareerParagraphs() {
         déployé et piloté une plateforme utilisée par environ 6 000 apprenants, en tant que DPO
         déclaré à la CNIL.
       </p>
+    </>
+  )
+}
+
+function CurrentRoleParagraphs() {
+  return (
+    <>
       <p>
         Depuis, je pilote des <Strong>projets SI en santé et en formation</Strong>, du cadrage à la
         mise en production, à l&apos;interface des métiers, des équipes techniques et des
-        prestataires. Aujourd&apos;hui, je travaille sur <Strong>LogiBOP</Strong>, logiciel de
-        préparation des interventions chirurgicales en milieu hospitalier, et sur{" "}
+        prestataires. Aujourd&apos;hui, je travaille sur <Strong>LogiBOP</Strong> et{" "}
+        <Strong>SteriBOP</Strong>, logiciels métier en milieu hospitalier, et sur{" "}
         <Strong>l&apos;adoption de l&apos;IA en entreprise</Strong> : réflexion sur les modèles,
-        création des workflows, gouvernance des usages.
+        création des workflows, gouvernance des usages. Depuis 2025, je suis aussi cofondateur et
+        Technology Lead d&apos;<Strong>IQON</Strong>, une startup d&apos;éducation à l&apos;IA.
+      </p>
+      <p>
+        Mon terrain : cadrage, AMOA, cahier des charges, recette, comité de pilotage et conduite du
+        changement, jusqu&apos;à la rédaction d&apos;un Plan d&apos;Assurance Sécurité en contexte
+        HDS. Je prépare le <Strong>titre RNCP de chef de projet SI</Strong> (bac+4, Studi).
       </p>
     </>
   )
@@ -95,6 +108,7 @@ export default function About() {
 
         <div className="space-y-6 text-[17px] leading-relaxed text-neutral-700 dark:text-neutral-300">
           <CareerParagraphs />
+          <CurrentRoleParagraphs />
           <CodeParagraphs />
           <p>
             Ce qui m&apos;intéresse : piloter des produits, des systèmes d&apos;information et
