@@ -1,12 +1,12 @@
 import type { ActionFunction, MetaFunction } from "react-router"
 import { Form, useActionData, useNavigation } from "react-router"
-import { Github, Linkedin, Mail, Phone, Send } from "lucide-react"
+import { FileText, Github, Linkedin, Mail, Phone, Send } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { checkRateLimit, getClientIp, isValidEmail, validateMessage } from "~/lib/contact.server"
 import { buildContactMails } from "~/lib/contact-mail"
 import { MailError, sendMail } from "~/lib/mailer.server"
 import { pageMeta } from "~/lib/seo"
-import { AUTHOR } from "~/lib/site"
+import { AUTHOR, CV_URL } from "~/lib/site"
 
 export const meta: MetaFunction = () =>
   pageMeta({
@@ -99,6 +99,13 @@ const directLinks = [
     value: `@${AUTHOR.github}`,
     href: `https://github.com/${AUTHOR.github}`,
     icon: Github,
+    external: true,
+  },
+  {
+    label: "CV",
+    value: "Télécharger le PDF",
+    href: CV_URL,
+    icon: FileText,
     external: true,
   },
   ...(AUTHOR.phone

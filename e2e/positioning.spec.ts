@@ -113,4 +113,14 @@ test.describe("Positioning", () => {
       await expect(main, term).toContainText(term)
     }
   })
+
+  test("the CV is one click away from home, about and contact", async ({ page }) => {
+    for (const path of ["/", "/a-propos", "/contact"]) {
+      await page.goto(path)
+      const link = page.getByRole("link", { name: /CV/ })
+      await expect(link, path).toHaveAttribute("href", /^https:\/\/drive\.google\.com\/file\/d\//)
+      await expect(link, path).toHaveAttribute("target", "_blank")
+      await expect(link, path).toHaveAttribute("rel", /noopener/)
+    }
+  })
 })

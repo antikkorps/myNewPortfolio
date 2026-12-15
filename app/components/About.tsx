@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router"
+import { CvLink } from "./CvLink"
 import { QuickLinks, type QuickLink } from "./QuickLinks"
 
 const ABOUT_LINKS: QuickLink[] = [
@@ -104,6 +105,7 @@ export default function About() {
           <p className="mt-3 text-[15px] text-neutral-600 dark:text-neutral-400">
             Chef de projet SI et adoption IA, basé en France.
           </p>
+          <CvLink className="mt-4" />
         </header>
 
         <div className="space-y-6 text-[17px] leading-relaxed text-neutral-700 dark:text-neutral-300">

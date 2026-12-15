@@ -1,6 +1,7 @@
 import type { MetaFunction } from "react-router"
 import { Link, useLoaderData } from "react-router"
 import { ArrowRight } from "lucide-react"
+import { CvLink } from "~/components/CvLink"
 import { QuickLinks, type QuickLink } from "~/components/QuickLinks"
 import { pickFeatured } from "~/lib/featured"
 import { formatDate } from "~/lib/format"
@@ -75,6 +76,8 @@ export default function Index() {
           (CLI Go pour agents LLM), un DAW en Rust, et une infra self-hébergée (forge, photos,
           docs).
         </p>
+
+        <CvLink className="mt-6" />
 
         <ul className="mt-10 flex flex-wrap gap-2">
           {focusAreas.map((area) => (
