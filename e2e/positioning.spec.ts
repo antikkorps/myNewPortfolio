@@ -57,6 +57,7 @@ test.describe("Positioning", () => {
   test("home lists the hand-picked articles", async ({ page }) => {
     await page.goto("/")
     await expect(page.locator('a[href="/blog/poc-double-casquette"]')).toBeVisible()
+    await expect(page.locator('a[href="/blog/souverainete-ia-litellm"]')).toBeVisible()
     await expect(page.locator('a[href="/blog/cheatsheet-debian-ubuntu"]')).toHaveCount(0)
   })
 
