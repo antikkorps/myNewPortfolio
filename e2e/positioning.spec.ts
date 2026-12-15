@@ -156,9 +156,18 @@ test.describe("Positioning", () => {
     await page.goto("/projets")
     const sections = await page.getByRole("heading", { level: 2 }).allTextContents()
     expect(sections.slice(0, 2)).toEqual(["Réalisations", "Produits et outils"])
+    const products = page.locator("section", {
+      has: page.getByRole("heading", { level: 2, name: "Produits et outils" }),
+    })
+    await expect(products.getByRole("article")).toHaveCount(8)
+
+    const websites = page.locator("details")
+    await expect(websites).not.toHaveAttribute("open", "")
     const kokosphere = page.getByRole("heading", { level: 3, name: "La Kokosphere" })
     await expect(kokosphere).toBeHidden()
-    await page.getByText(/^Sites web/).click()
+    await page.getByRole("heading", { level: 2, name: "Sites web" }).click()
+    await expect(websites).toHaveAttribute("open", "")
     await expect(kokosphere).toBeVisible()
+    await expect(websites.getByRole("article")).toHaveCount(10)
   })
 })

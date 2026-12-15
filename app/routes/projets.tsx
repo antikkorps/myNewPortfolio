@@ -48,15 +48,17 @@ function ProjectList({ items, onPlayVideo }: ProjectListProps) {
 function WebsitesSection({ items, onPlayVideo }: ProjectListProps) {
   return (
     <details className="group">
-      <summary className="flex cursor-pointer list-none items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
-        <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-          Sites web
-          <span aria-hidden className="ml-2 inline-block transition-transform group-open:rotate-90">
+      <summary className="flex cursor-pointer list-none items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-baseline gap-2">
+          <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            Sites web
+          </h2>
+          <span aria-hidden className="inline-block transition-transform group-open:rotate-90">
             ›
           </span>
-        </h2>
+        </span>
         <span className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-          {projectCount(items.length)}
+          {items.length} sites
         </span>
       </summary>
       <div className="mt-4">
