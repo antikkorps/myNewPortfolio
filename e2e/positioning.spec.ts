@@ -151,4 +151,14 @@ test.describe("Positioning", () => {
     await expect(page.locator('a[href="https://github.com/antikkorps/ownGPT"]')).toBeVisible()
     await expect(page.locator('a[href="/blog/souverainete-ia-litellm"]').first()).toBeVisible()
   })
+
+  test("client websites sit in a collapsed section below products", async ({ page }) => {
+    await page.goto("/projets")
+    const sections = await page.getByRole("heading", { level: 2 }).allTextContents()
+    expect(sections.slice(0, 2)).toEqual(["Réalisations", "Produits et outils"])
+    const kokosphere = page.getByRole("heading", { level: 3, name: "La Kokosphere" })
+    await expect(kokosphere).toBeHidden()
+    await page.getByText(/^Sites web/).click()
+    await expect(kokosphere).toBeVisible()
+  })
 })

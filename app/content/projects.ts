@@ -5,6 +5,8 @@ export interface Project {
   description: string
   technologies: string[]
   status: Status
+  // Client and personal websites are grouped apart so products and tools lead the page.
+  kind: "product" | "website"
   liveUrl?: string
   videoUrl?: string
   githubUrl?: string
@@ -14,6 +16,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "IQON",
+    kind: "product",
     description:
       "Startup d'éducation à l'IA que j'ai cofondée, où je suis Technology Lead : architecture de la plateforme, POC, contribution au business plan et au pitch investisseurs. Plateforme LMS dockerisée en monorepo Nx, en pré-production.",
     technologies: ["Nx", "TypeScript", "Vue.js", "Astro", "Docker"],
@@ -24,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     title: "Docta-nm",
+    kind: "product",
     description:
       "LLM entraîné de zéro avec PyTorch, à mémoire délocalisée dans les sources (PostgreSQL, fichiers) : le cœur ne mémorise aucun fait, il cherche, trie, confronte et répond en citant ses sources. Version 0.0.2 : 83 % de réponses exactes et justifiées sur le jeu de test.",
     technologies: ["Python", "PyTorch", "PostgreSQL", "LLM"],
@@ -32,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     title: "SCS Firearms",
+    kind: "website",
     description:
       "Site e-commerce d'un armurier, secteur ultra réglementé. Nuxt / Fastify, PostgreSQL, paiements Stripe, médias sur bucket Scaleway, authentification TOTP et magic links. Tout est sur mesure, back-office d'administration compris.",
     technologies: ["Nuxt", "Fastify", "PostgreSQL", "Stripe", "Scaleway", "pnpm"],
@@ -40,6 +45,7 @@ export const projects: Project[] = [
   },
   {
     title: "L'Encre Humaine",
+    kind: "website",
     description:
       "Site vitrine et boutique d'une consultante RH (conseil & serious games). Nuxt 4 / Nitro, CMS Directus, paiements Stripe Checkout, newsletter en double opt-in. Entièrement dockerisé et auto-hébergé : Caddy (TLS), PostgreSQL, sauvegardes chiffrées vers R2, CI Forgejo.",
     technologies: ["Nuxt", "Nitro", "Directus", "PostgreSQL", "Stripe", "Docker"],
@@ -50,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     title: "LogiBOP",
+    kind: "product",
     description:
       "Application de préparation des interventions chirurgicales pour environnement hospitalier. Quasar / Express, déployée sur Azure.",
     technologies: ["Quasar", "Express", "Azure", "Santé"],
@@ -58,6 +65,7 @@ export const projects: Project[] = [
   },
   {
     title: "GoTK",
+    kind: "product",
     description:
       "Proxy CLI en Go pour optimiser les sorties de commandes envoyées aux agents LLM. Réduit le bruit (ANSI, dedup, stack traces) avant qu'il n'atteigne le contexte du modèle.",
     technologies: ["Go", "CLI", "MCP"],
@@ -67,6 +75,7 @@ export const projects: Project[] = [
   },
   {
     title: "simpleClone",
+    kind: "product",
     description:
       "Outil de synchronisation unidirectionnelle de dossiers pour Windows. Surveille un dossier source et réplique automatiquement les changements vers une destination (clé USB, etc.).",
     technologies: ["Python", "Windows"],
@@ -75,6 +84,7 @@ export const projects: Project[] = [
   },
   {
     title: "auto-ftp",
+    kind: "product",
     description:
       "Serveur FTP local zero-config packagé en exécutable Windows unique, conçu pour recevoir des fichiers depuis EasyVIEW tournant dans une VM VirtualBox.",
     technologies: ["Go", "Wails", "Windows"],
@@ -83,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     title: "Eli CMS",
+    kind: "product",
     description:
       "Headless CMS avec Custom Post Types dynamiques stockés en JSON — zéro migration par nouveau type de contenu. Koa.js + Drizzle (Postgres), front Nuxt 3.",
     technologies: ["Koa.js", "TypeScript", "PostgreSQL", "Drizzle", "Nuxt 3"],
@@ -91,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     title: "OPEx CRM",
+    kind: "product",
     description:
       "CRM pensé pour la gestion des relations avec des établissements médicaux (hôpitaux, cliniques). Monorepo Vue 3 / Vuetify + Koa.js + PostgreSQL.",
     technologies: ["Vue.js", "Vuetify", "Koa.js", "PostgreSQL", "Socket.io"],
@@ -99,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     title: "La Kokosphere",
+    kind: "website",
     description:
       "Site pour une hypnothérapeute, Astro + Tailwind + Sanity CMS, déployé sur Netlify.",
     technologies: ["Astro", "Tailwind", "Sanity CMS"],
@@ -108,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     title: "Sascha Fait des vidéos",
+    kind: "website",
     description: "Portfolio pour un vidéaste, Remix + Tailwind, déployé sur Vercel.",
     technologies: ["Remix", "Tailwind"],
     status: "live",
@@ -116,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     title: "Ancien portfolio",
+    kind: "website",
     description: "Version précédente du portfolio, faite en Astro.",
     technologies: ["Astro", "TypeScript"],
     status: "live",
@@ -124,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     title: "Le Site de l'asso",
+    kind: "website",
     description: "Site pour une association fictive — exercice HTML/Bootstrap.",
     technologies: ["HTML", "Bootstrap"],
     status: "live",
@@ -132,6 +148,7 @@ export const projects: Project[] = [
   },
   {
     title: "MaFormationImmo",
+    kind: "website",
     description: "Site éditorial autour de l'offre de formation en immobilier.",
     technologies: ["WordPress", "PHP"],
     status: "archived",
@@ -139,6 +156,7 @@ export const projects: Project[] = [
   },
   {
     title: "SaveUsLife",
+    kind: "website",
     description: "Magazine en ligne sur la thématique environnement.",
     technologies: ["WordPress", "Bootstrap"],
     status: "live",
@@ -146,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     title: "Nouvelles Donnes Formation",
+    kind: "website",
     description: "Site vitrine pour une entreprise de formation.",
     technologies: ["WordPress", "Bootstrap"],
     status: "archived",
@@ -153,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     title: "Nouvelles Donnes corporate",
+    kind: "website",
     description: "Site corporate Wix/Velo pour une entreprise de formation.",
     technologies: ["Wix", "Velo"],
     status: "archived",
