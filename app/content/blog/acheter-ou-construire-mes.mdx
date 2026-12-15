@@ -1,0 +1,147 @@
+---
+title: "Acheter un MES ou construire son outil : ce qu'un POC de trois semaines change à la décision"
+description: "Un logiciel du marché ou une solution développée en interne ? Les plus et les moins de chaque option, l'effet de l'IA sur le coût du sur-mesure, et l'écart entre ce qu'attendent les métiers et ce qu'attend un CODIR."
+date: "2026-12-15"
+tags: ["gestion-de-projet", "poc", "aide-à-la-décision", "mes", "ia", "retour-experience"]
+readingTime: 7
+draft: false
+---
+
+import { Note } from "../../components/mdx/Note"
+
+Dans [mon article sur le POC à double casquette](/blog/poc-double-casquette), je racontais
+trois semaines passées à cadrer et coder en même temps. Je promettais d'y revenir avec le
+recul. Le voici, sous un autre angle : non plus _comment_ on a construit le POC, mais
+**à quoi il servait**. Il devait aider la direction à trancher une question que beaucoup
+d'entreprises se posent un jour : **acheter un logiciel du marché ou construire le sien ?**
+
+Dans notre cas, le logiciel du marché, c'était un **MES** (_Manufacturing Execution System_),
+un logiciel de pilotage de production. Le même cahier des charges de quarante pages avait été
+envoyé à des éditeurs. En face, une solution développée en interne.
+
+## Ce que le MES apporte
+
+Il serait malhonnête de présenter l'achat comme la mauvaise option. Un MES du marché a de
+vrais atouts :
+
+- **Une solution éprouvée.** Elle tourne déjà ailleurs ; les cas limites ont été rencontrés
+  par d'autres avant vous.
+- **Un éditeur derrière.** Support, mises à jour, correctifs de sécurité : la maintenance
+  n'est pas votre problème au quotidien.
+- **Un coût lisible.** Licence, intégration, paramétrage : le chiffrage est connu à l'avance,
+  ou presque.
+- **Une responsabilité partagée.** Si le logiciel pose problème, il y a un contrat et un
+  interlocuteur.
+
+## Ce qu'il coûte vraiment
+
+Les limites apparaissent quand on confronte le produit au métier réel :
+
+- **On paramètre, on ne façonne pas.** Un MES est conçu pour couvrir beaucoup de clients. Les
+  besoins qui sortent de son modèle se traitent par contournement, ou pas du tout. Le risque,
+  c'est que le métier s'adapte à l'outil plutôt que l'inverse.
+- **L'intégration reste à faire.** Il faut le relier à ce qui existe déjà : dans notre cas,
+  [LogiBOP](/projets) et les systèmes des établissements. Ce travail-là n'est pas dans la
+  licence.
+- **La dépendance à l'éditeur.** Sa feuille de route devient la vôtre. Une évolution qui vous
+  est vitale peut ne jamais être prioritaire pour lui.
+- **Un coût récurrent.** La licence se paie chaque année, que l'outil colle au métier ou non.
+
+## Ce que le sur-mesure apporte, et ce qu'il coûte
+
+Construire son outil, c'est l'inverse sur presque tous les points.
+
+Le gros avantage, c'est **l'adaptation profonde au métier**. L'outil épouse les gestes réels :
+les écrans tactiles, la rapidité de réponse, le fonctionnement hors ligne quand le réseau tombe,
+l'absence de ressaisie entre deux logiciels. Sur le POC, ces exigences étaient vérifiées
+automatiquement à chaque push. Un éditeur ne les aurait jamais traitées avec ce niveau de
+priorité, parce qu'elles sont les nôtres et pas celles de ses autres clients.
+
+Le gros inconvénient, sur le papier : **le coût**. Le développement n'est que le début. Il faut ensuite maintenir, corriger, faire évoluer, héberger, sécuriser.
+Et quand l'équipe est petite, il y a un risque de dépendance aux personnes : si celui qui
+connaît le code s'en va, le savoir part avec lui.
+
+Dans notre cas pourtant, **les coûts des deux options se sont révélés assez proches**. La
+raison tient en une phrase : le prix du code est en chute libre, grâce à des modèles d'IA
+performants. C'est ce qui a le plus bougé ces dernières années, et ça mérite qu'on s'y arrête.
+
+## Ce que l'IA change dans l'équation
+
+**L'IA fait baisser le coût de construction.** Un POC fonctionnel, conforme au scénario du cahier des charges, en trois
+semaines : sans assistance IA, ce délai n'aurait pas été tenable.
+
+Mais il faut être précis sur ce que l'IA change, et ce qu'elle ne change pas :
+
+- **Elle accélère l'écriture du code.** Le premier jet arrive beaucoup plus vite.
+- **Elle déplace le goulot vers la relecture.** Chaque ligne générée doit être comprise,
+  vérifiée et assumée. C'est pour ça que la stack du POC a été choisie pour être relue vite.
+- **Elle ne supprime pas la maintenance.** Un code écrit vite reste un code à maintenir
+  longtemps. Le coût de possession baisse moins que le coût de construction.
+- **Elle ne remplace pas le cadrage.** Savoir quoi construire, et quoi ne pas construire,
+  reste le travail le plus important, et le tri MoSCoW, c'est nous qui l'avons fait.
+
+<Note>
+  Le vrai changement, c'est que le sur-mesure devient envisageable pour des structures qui
+  n'auraient jamais pu se le permettre avant. Il ne devient pas gratuit pour autant.
+</Note>
+
+## Deux attentes qui ne parlent pas la même langue
+
+C'est la leçon la plus utile de ce projet, et elle dépasse la question du MES. Les métiers et
+le CODIR n'attendent pas la même chose d'un logiciel, et aucun des deux n'a tort.
+
+| Les métiers attendent | Le CODIR attend |
+| --- | --- |
+| Un outil qui colle à leurs gestes | Un coût total maîtrisé |
+| De la rapidité, zéro attente | Un risque limité |
+| Pas de ressaisie | Un délai tenu |
+| Un fonctionnement hors ligne | Une dépendance acceptable |
+| Une interface simple sur écran tactile | De la conformité et un interlocuteur responsable |
+
+Les métiers jugent un outil au quotidien. La direction le juge sur trois ou cinq ans, et sur
+ce qui se passe si ça tourne mal. Un éditeur reconnu rassure la direction ; un outil sur mesure
+séduit les métiers. Présentées séparément, les deux positions ne se rencontrent jamais.
+
+Le rôle du POC, c'était justement de **les faire parler la même langue : celle de la preuve.**
+Montrer aux métiers un outil qui tourne sur leur scénario réel, et donner à la direction des
+éléments concrets plutôt que des promesses commerciales. Sur ce point, trois semaines de
+développement ont pesé plus lourd que n'importe quelle présentation.
+
+## Ce que le POC ne tranche pas seul
+
+Un POC répond à la question technique : peut-on le faire, et est-ce que ça tient l'usage réel ?
+Il ne répond pas à tout. Deux sujets m'occupent autant que le code.
+
+**Les envies et les freins internes.** Un projet structurant pour l'entreprise suscite de
+l'enthousiasme chez certains et de l'inquiétude chez d'autres : changer d'habitudes, craindre la
+charge de travail, tenir aux outils existants. Les ignorer, c'est s'assurer une adoption
+difficile, quelle que soit la qualité du logiciel. C'est du travail de conduite du changement,
+et il commence avant la première ligne de code.
+
+**Une baseline mouvante.** Une question reste ouverte et change tout le calcul : l'outil
+restera-t-il à usage interne, ou deviendra-t-il un produit à vendre ? Dans le premier cas, c'est
+un outil de production à amortir. Dans le second, c'est un actif, avec d'autres exigences :
+plusieurs clients, du support, de la documentation, de la conformité. On ne construit ni avec la
+même architecture ni avec le même budget pour l'un ou pour l'autre.
+
+Si je ne devais retenir qu'une chose : figer la baseline le plus tôt possible, ou au moins dire
+clairement qu'elle ne l'est pas, pour que chaque choix soit pris en connaissance de cause.
+
+## La grille que je réutiliserais
+
+Si je devais refaire l'exercice demain, je poserais ces questions, dans cet ordre :
+
+1. **Le besoin sort-il du modèle des produits du marché ?** Si non, achetez.
+2. **L'écart touche-t-il le cœur du métier ou la périphérie ?** Le sur-mesure ne se justifie
+   que sur ce qui fait la différence au quotidien.
+3. **Qui maintiendra l'outil dans trois ans ?** Sans réponse claire, le sur-mesure est un pari.
+4. **Peut-on le prouver vite ?** Un POC court, sur un scénario réel, vaut mieux qu'un débat
+   sans fin sur des hypothèses.
+5. **Les métiers et la direction ont-ils vu la même chose ?** Une décision prise sur deux
+   visions différentes du projet se paie plus tard.
+6. **L'outil restera-t-il interne, ou sera-t-il vendu ?** Tant que la réponse n'est pas
+   claire, dites-le : chaque choix d'architecture en dépend.
+
+
+Si tu as déjà eu à trancher entre acheter et construire, je suis curieux de savoir ce qui a
+fait pencher la balance : [écris-moi](/contact).

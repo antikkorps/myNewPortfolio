@@ -1,0 +1,172 @@
+---
+title: "« Les serveurs de GPT sont chez Microsoft, vous aussi » : non, ce n'est pas pareil"
+description: "Ce qu'on entend en formation IA, ce que ça fait croire à un CODIR, et pourquoi une infrastructure hybride derrière une passerelle LiteLLM règle mieux la question de la souveraineté qu'un abonnement de plus."
+date: "2026-12-15"
+tags: ["ia", "adoption-ia", "souveraineté", "gouvernance", "litellm", "hds"]
+readingTime: 8
+draft: false
+featured: true
+---
+
+import { Note } from "../../components/mdx/Note"
+import { Warning } from "../../components/mdx/Warning"
+
+Dans mon entreprise, je pilote l'adoption de l'IA générative. Une trentaine d'utilisateurs,
+une étude présentée au CODIR et à la responsable cybersécurité, et une question qui revient
+à chaque réunion : **où vont nos données ?**
+
+Cette question, les formations IA y répondent souvent avec une phrase qui fait mouche. Je
+l'ai entendue mot pour mot : _« Les serveurs de GPT sont chez Microsoft. Vous aussi, vous êtes
+chez Microsoft. Donc de toute façon, c'est pareil. »_ La salle hoche la tête, le sujet de la
+souveraineté est clos, et on passe aux astuces de prompt.
+
+C'est faux. Et pas un peu faux : faux sur le fond, au point de fausser une décision de
+direction.
+
+## Pourquoi la phrase convainc
+
+Elle convainc parce qu'elle part d'un fait vrai. Une grande partie de l'infrastructure qui
+fait tourner les modèles d'OpenAI est effectivement chez Microsoft. Et beaucoup d'entreprises,
+la mienne comprise, hébergent déjà des applications sur Azure. Le raccourci est tentant : même
+fournisseur, même risque.
+
+Elle convainc aussi parce que la plupart des formations IA sont construites autour d'un seul
+produit. On y apprend ChatGPT, ses menus, ses GPTs personnalisés. Pour un CODIR qui découvre le
+sujet, « l'IA » et « ChatGPT » finissent par désigner la même chose, et la question de la
+souveraineté devient une question de marque.
+
+## Héberger chez quelqu'un, ce n'est pas confier ses données à un service
+
+La confusion tient en une distinction que la phrase efface : **louer de l'infrastructure** et
+**utiliser un service** sont deux relations complètement différentes.
+
+Quand une application tourne sur Azure, c'est nous qui la contrôlons. Nous choisissons la
+région, nous décidons qui y accède, nous gardons les secrets dans notre propre coffre, nous
+fixons la durée de conservation des journaux. Microsoft fournit les machines ; ce qui s'y
+passe relève de nos choix et de notre contrat.
+
+Quand un collaborateur colle un document dans ChatGPT, il confie ce texte à un **service**
+édité par OpenAI. C'est OpenAI qui traite la requête, selon ses conditions, avec ses propres
+règles de conservation et ses propres sous-traitants. Que les serveurs appartiennent à
+Microsoft ne change rien à qui traite la donnée ni à quel contrat s'applique. Le fournisseur
+d'électricité d'une banque n'a pas accès aux comptes de ses clients.
+
+Ce qui compte, ce n'est pas l'adresse du data center. Ce sont quatre questions :
+
+| Question | Notre application sur Azure | Un abonnement ChatGPT |
+| --- | --- | --- |
+| Qui traite la donnée ? | Nous | OpenAI |
+| Quel contrat s'applique ? | Le nôtre, avec Azure | Les conditions d'OpenAI |
+| Qui fixe la conservation ? | Nous | OpenAI, selon l'offre souscrite |
+| Qui voit qui a envoyé quoi ? | Nous, dans nos journaux | Au mieux, l'administrateur de l'abonnement |
+
+Nous avons évalué l'offre **ChatGPT Team**. OpenAI s'engage à ne pas entraîner ses modèles
+sur les données de ses offres professionnelles : c'est un vrai progrès, et il faut le dire. Mais
+ça ne change rien aux trois autres lignes du tableau : la donnée est toujours traitée par
+OpenAI, sous ses conditions.
+
+## Et l'argument se retourne
+
+Il y a une partie de la phrase que je prends au sérieux, et c'est justement elle qui la
+contredit. Oui, nous sommes déjà chez Microsoft. Cela veut dire que nous avons **déjà accepté**
+une part de dépendance à un acteur américain, soumis au droit américain, pour héberger des
+applications de santé. Nous l'avons fait en connaissance de cause, avec un hébergement certifié
+pour les données de santé et un contrat qui l'encadre.
+
+La conclusion logique n'est pas « donc un service américain de plus, c'est pareil ». C'est
+l'inverse : chaque nouveau service ajoute un acteur, un contrat et un chemin de données. Une
+dépendance acceptée pour de bonnes raisons n'autorise pas toutes les autres.
+
+<Warning>
+  Dans la santé, la question n'est pas théorique. Les données de santé doivent être hébergées
+  chez un hébergeur certifié HDS. Avant d'autoriser un outil d'IA générative, vérifiez ce qu'il
+  peut recevoir, et surtout ce que vos utilisateurs risquent d'y coller.
+</Warning>
+
+## Les prompts sont les données les plus sensibles qu'on ne surveille pas
+
+Une base de données applicative est structurée : on sait quels champs elle contient, on les a
+classés, on les a protégés. Un prompt, c'est l'inverse. C'est l'endroit où un utilisateur colle
+un courriel entier, un compte rendu, un extrait de tableau, sans y penser, parce qu'il veut une
+réponse rapide.
+
+C'est aussi le premier endroit où se développe le **shadow AI** : des comptes personnels,
+ouverts avec une adresse professionnelle ou non, sans aucune trace côté entreprise. Interdire
+ne marche pas ; les gens contournent. Ce qui marche, c'est de proposer mieux, avec un cadre.
+
+## Ce qu'on a testé : une passerelle LiteLLM et une architecture hybride
+
+Notre réponse tient en une architecture **hybride** avec un point d'entrée unique :
+[LiteLLM](https://www.litellm.ai/), une passerelle open source qui expose une API unique devant
+plusieurs fournisseurs de modèles, commerciaux comme auto-hébergés.
+
+Ce qu'elle nous apporte, c'est la **gestion fine des utilisateurs** :
+
+- **Des comptes nominatifs.** Chaque utilisateur a sa propre clé. On sait qui utilise quoi, et
+  on peut retirer un accès sans toucher aux autres.
+- **Un budget par utilisateur.** Les coûts sont plafonnés et suivis personne par personne, au
+  lieu d'une facture globale qu'on découvre en fin de mois.
+- **Un routage par usage.** Les demandes qui touchent des données sensibles partent vers un
+  **modèle open source servi en Europe**, chez nous ou chez un hébergeur européen ; les usages
+  génériques peuvent aller vers un grand
+  fournisseur, sous contrat entreprise. L'utilisateur garde une seule interface.
+- **Des journaux qui nous appartiennent.** La trace des usages reste de notre côté, ce qui rend
+  possible une vraie gouvernance : savoir ce qui est utilisé, pour quoi, et ajuster.
+
+Côté modèles, nous avons testé deux pistes :
+
+- **Mistral**, avec Ministral et Mistral 4 via l'API. Les coûts semblent tendre vers **deux à
+  trois fois moins cher** que GPT. Avec une nuance honnête : OpenAI mène une politique tarifaire
+  très agressive pour installer son modèle, et la comparaison de prix bouge vite.
+- **DeepSeek hébergé chez Scaleway.** Un modèle open source servi par un hébergeur français :
+  le prix est convaincant, et la gouvernance des données est celle de Scaleway, à un tarif très
+  avantageux.
+
+Ce second cas illustre bien la distinction du début. **L'origine d'un modèle et le chemin de la
+donnée sont deux questions différentes.** Les poids d'un modèle open source sont publics : quand
+Scaleway le fait tourner, c'est Scaleway qui traite les requêtes, sous contrat européen, et rien
+ne repart chez le concepteur du modèle. Là encore, ce qui compte n'est pas l'étiquette, mais qui
+traite la donnée et sous quel contrat.
+
+Un modèle open source ne vaut pas le meilleur modèle commercial sur tout. Mais pour résumer un
+compte rendu, reformuler un courriel ou interroger une documentation interne, il suffit
+largement. Et pour ces usages-là, garder la donnée sous un contrat européen maîtrisé vaut bien
+quelques points de qualité.
+
+<Note>
+  L'étude présentée au CODIR comparait les options de déploiement : tout auto-hébergé, ou
+  hybride. Un démonstrateur hybride est en préparation. Je reviendrai sur ce qu'il donne en
+  conditions réelles.
+</Note>
+
+## Les gros fournisseurs restent la norme, et ça ne va pas s'arranger
+
+Je ne prétends pas que tout le monde va migrer vers des modèles auto-hébergés. L'usage des
+grands fournisseurs reste la norme, pour une raison simple : c'est **pratique**. Leurs modèles
+sont excellents, leurs interfaces sont soignées, et tout fonctionne sans rien installer.
+
+Cet écart de praticité va même se creuser. Les grands acteurs lancent tous leurs **assistants
+personnels** : des agents qui lisent les courriels, l'agenda et les documents pour agir à la
+place de l'utilisateur. Ce sont des outils remarquables, et c'est précisément pour ça qu'ils
+poseront la question de la souveraineté avec encore plus de force : un assistant personnel a
+besoin de tout voir pour être utile.
+
+C'est une raison de plus pour poser le cadre **maintenant**, tant que les usages sont encore
+en train de se former. Classer les données, décider de ce qui peut sortir et de ce qui reste
+chez nous, donner des comptes nominatifs et un budget : c'est beaucoup plus simple à installer
+au début qu'à imposer une fois que chacun a pris ses habitudes.
+
+## Ce que je retiens pour piloter l'adoption
+
+- **Former à une pratique, pas à un produit.** Une formation qui n'enseigne que ChatGPT
+  apprend un outil ; elle n'apprend pas à décider quel outil utiliser pour quelle donnée.
+- **Remplacer « c'est pareil » par quatre questions** : qui traite la donnée, sous quel
+  contrat, avec quelle conservation, et qui voit qui a envoyé quoi.
+- **Proposer mieux plutôt qu'interdire.** Une passerelle avec des comptes nominatifs et un
+  bon modèle open source coupe l'herbe sous le pied du shadow AI.
+- **Accepter l'hybride.** Le tout auto-hébergé n'est pas réaliste pour tout le monde, le tout
+  externalisé n'est pas raisonnable pour tout le monde. Le routage par usage permet les deux.
+
+Si tu pilotes un projet similaire, ou si tu as dû convaincre un CODIR sur ce sujet,
+[écris-moi](/contact) : les retours d'expérience sur l'adoption de l'IA sont encore rares,
+et je suis preneur des tiens.
