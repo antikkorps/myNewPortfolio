@@ -1,4 +1,6 @@
 export interface Achievement {
+  /** Path of a dedicated case-study page, when there is one. */
+  caseStudy?: string
   title: string
   context: string
   period?: string
@@ -30,7 +32,8 @@ export const achievements: Achievement[] = [
     role: "Pilotage de l'adoption : choix des modèles, création des workflows, étude et présentation des options de déploiement.",
     stakeholders: "CODIR, responsable cybersécurité, une trentaine d'utilisateurs.",
     result:
-      "Étude présentée au CODIR. Architecture hybride avec passerelle multi-modèles (LiteLLM), comptes nominatifs et contrôle des coûts par utilisateur.",
+      "Étude présentée au CODIR, et démonstrateur hybride réalisé : passerelle LiteLLM, comptes nominatifs, budgets par utilisateur.",
+    caseStudy: "/projets/adoption-ia",
   },
   {
     title: "SteriBOP, un POC pour arbitrer entre acheter et construire",

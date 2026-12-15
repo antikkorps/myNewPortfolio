@@ -71,7 +71,7 @@ function ProjectLinks({
         </a>
       ) : null}
       {project.status === "archived" && !project.videoUrl ? (
-        <span className="text-xs italic text-neutral-500 dark:text-neutral-500">
+        <span className="text-xs italic text-neutral-500 dark:text-neutral-400">
           Démo vidéo à venir
         </span>
       ) : null}

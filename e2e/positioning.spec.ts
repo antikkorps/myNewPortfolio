@@ -134,4 +134,40 @@ test.describe("Positioning", () => {
     await expect(card.getByRole("link", { name: /Live/ })).toHaveCount(0)
     await expect(page.locator('a[href*="iqon-ia.com"]')).toHaveCount(0)
   })
+
+  test("the AI adoption case study is reachable from its achievement", async ({ page }) => {
+    await page.goto("/projets")
+    await page.getByRole("link", { name: /étude de cas/i }).click()
+    await expect(page).toHaveURL(/\/projets\/adoption-ia$/)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    for (const section of [
+      "Le contexte",
+      "Les options étudiées",
+      "Le démonstrateur",
+      "La décision",
+    ]) {
+      await expect(page.getByRole("heading", { level: 2, name: section })).toBeVisible()
+    }
+    await expect(page.locator('a[href="https://github.com/antikkorps/ownGPT"]')).toBeVisible()
+    await expect(page.locator('a[href="/blog/souverainete-ia-litellm"]').first()).toBeVisible()
+  })
+
+  test("client websites sit in a collapsed section below products", async ({ page }) => {
+    await page.goto("/projets")
+    const sections = await page.getByRole("heading", { level: 2 }).allTextContents()
+    expect(sections.slice(0, 2)).toEqual(["Réalisations", "Produits et outils"])
+    const products = page.locator("section", {
+      has: page.getByRole("heading", { level: 2, name: "Produits et outils" }),
+    })
+    await expect(products.getByRole("article")).toHaveCount(8)
+
+    const websites = page.locator("details")
+    await expect(websites).not.toHaveAttribute("open", "")
+    const kokosphere = page.getByRole("heading", { level: 3, name: "La Kokosphere" })
+    await expect(kokosphere).toBeHidden()
+    await page.getByRole("heading", { level: 2, name: "Sites web" }).click()
+    await expect(websites).toHaveAttribute("open", "")
+    await expect(kokosphere).toBeVisible()
+    await expect(websites.getByRole("article")).toHaveCount(10)
+  })
 })
