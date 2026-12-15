@@ -71,6 +71,29 @@ test.describe("Positioning", () => {
 
   test("achievements are dated", async ({ page }) => {
     await page.goto("/projets")
-    await expect(page.getByText("Santé · Depuis 2024")).toBeVisible()
+    for (const label of [
+      "Santé · Depuis 2024",
+      "Adoption IA · 2026",
+      "Aide à la décision · 2026",
+      "Formation · 2018-2024",
+    ]) {
+      await expect(page.getByText(label)).toBeVisible()
+    }
+  })
+
+  test("home section is titled as a selection", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.getByRole("heading", { level: 2, name: "Articles choisis" })).toBeVisible()
+  })
+
+  test("a revised article exposes its update to search engines", async ({ page, request }) => {
+    await page.goto("/blog/mon-parcours")
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const post = scripts.map((s) => JSON.parse(s)).find((d) => d["@type"] === "BlogPosting")
+    expect(post.dateModified.slice(0, 10)).toBe("2026-12-15")
+    expect(post.datePublished.slice(0, 10)).toBe("2026-03-22")
+
+    const xml = await (await request.get("/sitemap.xml")).text()
+    expect(xml).toMatch(/blog\/mon-parcours<\/loc>\s*<lastmod>2026-12-15/)
   })
 })

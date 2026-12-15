@@ -11,7 +11,7 @@ interface RawFrontmatter {
   readingTime?: number
   draft?: boolean
   featured?: boolean
-  updated?: string
+  updated?: unknown
 }
 
 export interface PostMeta {
@@ -30,6 +30,20 @@ const frontmatterModules = import.meta.glob<RawFrontmatter>("../content/blog/*.m
   eager: true,
   import: "frontmatter",
 })
+
+// YAML turns an unquoted 2026-12-15 into a Date while a quoted one stays a
+// string; accept both, and drop anything that is not a real calendar day so
+// JSON-LD and the sitemap never get an invalid date.
+export function frontmatterDate(value: unknown): string | undefined {
+  const raw = value instanceof Date ? value.toISOString().slice(0, 10) : value
+  if (typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return undefined
+  const parsed = new Date(`${raw}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return undefined
+  // Rejects days JS would roll over, e.g. 2026-02-30 -> 2026-03-02.
+  return parsed.toISOString().startsWith(raw) ? raw : undefined
+}
+
+export const lastModified = (p: { date: string; updated?: string }): string => p.updated ?? p.date
 
 function slugFromPath(path: string): string {
   const m = path.match(/\/([^/]+)\.mdx$/)
@@ -52,7 +66,7 @@ export const postsMeta: PostMeta[] = Object.entries(frontmatterModules)
     readingTime: typeof fm?.readingTime === "number" ? fm.readingTime : 1,
     draft: fm?.draft === true,
     featured: fm?.featured === true,
-    updated: typeof fm?.updated === "string" ? fm.updated : undefined,
+    updated: frontmatterDate(fm?.updated),
   }))
   .filter((p) => showDrafts || !p.draft)
   .sort((a, b) => b.date.localeCompare(a.date))

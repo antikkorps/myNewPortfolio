@@ -12,7 +12,7 @@ export const meta: MetaFunction = () =>
   pageMeta({
     title: "Contact",
     description:
-      "Contactez Franck Vienot, chef de projet SI et adoption IA : poste, mission de cadrage ou d'adoption de l'IA, projet santé ou simple échange.",
+      "Contactez Franck Vienot, chef de projet SI : poste, mission de cadrage ou d'adoption de l'IA, projet santé ou simple échange.",
     path: "/contact",
   })
 

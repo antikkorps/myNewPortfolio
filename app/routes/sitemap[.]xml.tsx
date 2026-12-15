@@ -1,5 +1,5 @@
 import { escapeHtml } from "~/lib/html"
-import { postsMeta } from "~/lib/posts-meta.server"
+import { lastModified, postsMeta } from "~/lib/posts-meta.server"
 import { ogImageForSlug, SITE_URL } from "~/lib/site"
 
 interface SitemapEntry {
@@ -16,6 +16,11 @@ function toIso(date: string): string {
   return d.toISOString()
 }
 
+// An update to an older post also changes the blog index.
+function latestChange(): string {
+  return postsMeta.map(lastModified).sort().at(-1) ?? ""
+}
+
 const STATIC_ENTRIES: SitemapEntry[] = [
   { loc: "/", changefreq: "monthly", priority: "1.0" },
   { loc: "/projets", changefreq: "monthly", priority: "0.8" },
@@ -29,7 +34,7 @@ export async function loader() {
   const now = new Date().toISOString()
 
   const staticUrls = STATIC_ENTRIES.map((e) => {
-    const lastmod = e.loc === "/blog" && postsMeta[0] ? toIso(postsMeta[0].date) : now
+    const lastmod = e.loc === "/blog" && postsMeta.length ? toIso(latestChange()) : now
     return `<url>
   <loc>${SITE_URL}${e.loc}</loc>
   <lastmod>${lastmod}</lastmod>
@@ -44,7 +49,7 @@ export async function loader() {
       const ogImage = `${SITE_URL}${ogImageForSlug(p.slug)}`
       return `<url>
   <loc>${url}</loc>
-  <lastmod>${toIso(p.updated ?? p.date)}</lastmod>
+  <lastmod>${toIso(lastModified(p))}</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.7</priority>
   <image:image>

@@ -9,12 +9,12 @@ describe("pickFeatured", () => {
     expect(pickFeatured(posts, 2).map((p) => p.slug)).toEqual(["b", "c"])
   })
 
-  it("tops up with the most recent non-featured posts", () => {
+  it("tops up with the next non-featured posts, in input order", () => {
     const posts = [post("a"), post("b", true), post("c")]
     expect(pickFeatured(posts, 3).map((p) => p.slug)).toEqual(["b", "a", "c"])
   })
 
-  it("falls back to the latest posts when none is featured", () => {
+  it("keeps the input order when none is featured", () => {
     const posts = [post("a"), post("b"), post("c")]
     expect(pickFeatured(posts, 2).map((p) => p.slug)).toEqual(["a", "b"])
   })
