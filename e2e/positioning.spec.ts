@@ -124,4 +124,14 @@ test.describe("Positioning", () => {
       await expect(link, path).toHaveAttribute("rel", /noopener/)
     }
   })
+
+  test("IQON has no live link while the platform is not public", async ({ page }) => {
+    await page.goto("/projets")
+    const card = page
+      .getByRole("article")
+      .filter({ has: page.getByRole("heading", { name: "IQON" }) })
+    await expect(card).toHaveCount(1)
+    await expect(card.getByRole("link", { name: /Live/ })).toHaveCount(0)
+    await expect(page.locator('a[href*="iqon-ia.com"]')).toHaveCount(0)
+  })
 })

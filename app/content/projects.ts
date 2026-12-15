@@ -19,7 +19,7 @@ export const projects: Project[] = [
     technologies: ["Nx", "TypeScript", "Vue.js", "Astro", "Docker"],
     status: "wip",
     year: "2025",
-    liveUrl: "https://iqon-ia.com/",
+    // No live link until the platform leaves pre-production.
     githubUrl: "https://github.com/antikkorps/lms_monorepo",
   },
   {
