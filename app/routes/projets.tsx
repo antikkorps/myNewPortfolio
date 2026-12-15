@@ -22,7 +22,9 @@ function SectionHeader({ title, countLabel }: { title: string; countLabel: strin
   return (
     <div className="mb-4 flex items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
       <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">{title}</h2>
-      <span className="text-xs uppercase tracking-wider text-neutral-500">{countLabel}</span>
+      <span className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+        {countLabel}
+      </span>
     </div>
   )
 }
@@ -66,7 +68,7 @@ export default function ProjetsPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
             D&apos;abord des cas de pilotage et d&apos;adoption, présentés par problème, rôle,
-            parties prenantes et résultat. Ensuite les projets web et les outils que je code,
+            parties prenantes et résultat. Ensuite les projets web et les outils que je développe,
             classés par état.
           </p>
         </header>

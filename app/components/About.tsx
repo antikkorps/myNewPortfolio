@@ -95,9 +95,9 @@ export default function About() {
           <p>
             Ce qui m&apos;intéresse : piloter des produits, des systèmes d&apos;information et
             l&apos;adoption de l&apos;IA là où les contraintes sont réelles, santé et environnements
-            réglementés en tête. Le récit plus détaillé est dans{" "}
+            réglementés en tête. Le récit de la reconversion, avec ses détours, est dans{" "}
             <Link to="/blog/mon-parcours" prefetch="intent" className="link-accent">
-              mon parcours
+              « Du face-à-face client au code »
             </Link>
             .
           </p>

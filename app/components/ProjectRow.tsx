@@ -19,36 +19,70 @@ const itemVariants = {
   },
 }
 
-const statusConfig: Record<Status, { label: string; dot: string; aria: string }> = {
+const statusConfig: Record<Status, { label: string; dot: string }> = {
   live: {
     label: "En ligne",
     dot: "bg-emerald-500",
-    aria: "Site en ligne",
   },
   archived: {
     label: "Archivé",
     dot: "bg-neutral-400 dark:bg-neutral-600",
-    aria: "Site archivé",
   },
   tool: {
     label: "Outil",
     dot: "bg-sky-500",
-    aria: "Outil / utilitaire",
   },
   wip: {
     label: "En développement",
     dot: "bg-amber-500",
-    aria: "Projet en cours de développement",
   },
 }
 
-function StatusBadge({ status }: { status: Status }) {
-  const { label, dot, aria } = statusConfig[status]
+const LINK_CLASS =
+  "inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#2563eb] dark:text-neutral-300 dark:hover:text-[#60a5fa]"
+
+function ProjectLinks({
+  project,
+  onPlayVideo,
+}: {
+  project: Project
+  onPlayVideo: (project: Project) => void
+}) {
   return (
-    <span
-      className="blog-ui flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500"
-      aria-label={aria}
-    >
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
+      {project.liveUrl ? (
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+          <ExternalLink size={14} aria-hidden /> Live
+        </a>
+      ) : null}
+      {project.videoUrl ? (
+        <button type="button" onClick={() => onPlayVideo(project)} className={LINK_CLASS}>
+          <Play size={14} aria-hidden /> Démo vidéo
+        </button>
+      ) : null}
+      {project.githubUrl ? (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={LINK_CLASS}
+        >
+          <Github size={14} aria-hidden /> Code source
+        </a>
+      ) : null}
+      {project.status === "archived" && !project.videoUrl ? (
+        <span className="text-xs italic text-neutral-500 dark:text-neutral-500">
+          Démo vidéo à venir
+        </span>
+      ) : null}
+    </div>
+  )
+}
+
+function StatusBadge({ status }: { status: Status }) {
+  const { label, dot } = statusConfig[status]
+  return (
+    <span className="blog-ui flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
       <span aria-hidden className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`} />
       {label}
     </span>
@@ -96,42 +130,7 @@ export function ProjectRow({
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#2563eb] dark:text-neutral-300 dark:hover:text-[#60a5fa]"
-            >
-              <ExternalLink size={14} aria-hidden /> Live
-            </a>
-          ) : null}
-          {project.videoUrl ? (
-            <button
-              type="button"
-              onClick={() => onPlayVideo(project)}
-              className="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#2563eb] dark:text-neutral-300 dark:hover:text-[#60a5fa]"
-            >
-              <Play size={14} aria-hidden /> Démo vidéo
-            </button>
-          ) : null}
-          {project.githubUrl ? (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#2563eb] dark:text-neutral-300 dark:hover:text-[#60a5fa]"
-            >
-              <Github size={14} aria-hidden /> Code source
-            </a>
-          ) : null}
-          {project.status === "archived" && !project.videoUrl ? (
-            <span className="text-xs italic text-neutral-500 dark:text-neutral-500">
-              Démo vidéo à venir
-            </span>
-          ) : null}
-        </div>
+        <ProjectLinks project={project} onPlayVideo={onPlayVideo} />
       </div>
     </motion.article>
   )

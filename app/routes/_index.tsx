@@ -37,7 +37,7 @@ const focusAreas = [
 
 const HOME_LINKS: QuickLink[] = [
   { to: "/projets", label: "Voir", title: "Mes réalisations" },
-  { to: "/a-propos", label: "Lire", title: "Mon parcours" },
+  { to: "/a-propos", label: "Découvrir", title: "Mon parcours" },
   { to: "/contact", label: "Discuter", title: "Me contacter" },
 ]
 

@@ -8,7 +8,7 @@ export interface Achievement {
   result: string
 }
 
-// Public page: no internal product names from the current employer.
+// Cases describe a role and an outcome, so they stay generic: no client or product names.
 export const achievements: Achievement[] = [
   {
     title: "Logiciel métier en milieu hospitalier",
@@ -34,8 +34,8 @@ export const achievements: Achievement[] = [
     title: "Un POC pour arbitrer entre acheter et construire",
     context: "Aide à la décision",
     problem:
-      "La direction devait choisir entre un MES du marché et une solution développée en interne, sans visibilité suffisante pour trancher.",
-    role: "Pilotage du projet dès le POC, construit pour prouver la faisabilité et éclairer la décision.",
+      "La direction devait choisir entre un logiciel de pilotage de production (MES) du marché et une solution développée en interne, sans visibilité suffisante pour trancher.",
+    role: "Pilotage du projet dès le POC, dont le but était de prouver la faisabilité et d'éclairer la décision.",
     stakeholders: "Direction, utilisateurs métier concernés.",
     result:
       "POC livré en 3 semaines : une décision appuyée sur une preuve concrète plutôt que sur des promesses commerciales.",
