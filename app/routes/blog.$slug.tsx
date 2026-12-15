@@ -30,6 +30,7 @@ export async function loader({ params }: LoaderFunctionArgs) {
     title: meta.title,
     description: meta.description,
     date: meta.date,
+    updated: meta.updated ?? null,
     tags: meta.tags ?? [],
     readingTime: meta.readingTime,
     draft: meta.draft === true,
@@ -53,7 +54,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
     headline: data.title,
     description: data.description,
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: data.updated ? new Date(data.updated).toISOString() : isoDate,
     image: {
       "@type": "ImageObject",
       url: ogImage,

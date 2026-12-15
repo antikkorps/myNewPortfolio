@@ -10,6 +10,8 @@ interface RawFrontmatter {
   tags?: string[]
   readingTime?: number
   draft?: boolean
+  featured?: boolean
+  updated?: string
 }
 
 export interface PostMeta {
@@ -20,6 +22,8 @@ export interface PostMeta {
   tags: string[]
   readingTime: number
   draft?: boolean
+  featured?: boolean
+  updated?: string
 }
 
 const frontmatterModules = import.meta.glob<RawFrontmatter>("../content/blog/*.mdx", {
@@ -47,6 +51,8 @@ export const postsMeta: PostMeta[] = Object.entries(frontmatterModules)
     tags: Array.isArray(fm?.tags) ? fm.tags : [],
     readingTime: typeof fm?.readingTime === "number" ? fm.readingTime : 1,
     draft: fm?.draft === true,
+    featured: fm?.featured === true,
+    updated: typeof fm?.updated === "string" ? fm.updated : undefined,
   }))
   .filter((p) => showDrafts || !p.draft)
   .sort((a, b) => b.date.localeCompare(a.date))

@@ -33,6 +33,21 @@ describe("postsMeta", () => {
     }
   })
 
+  it("marks the home-page selection as featured", () => {
+    const featured = postsMeta.filter((p) => p.featured).map((p) => p.slug)
+    expect(featured).toEqual([
+      "poc-double-casquette",
+      "watermarking-ia-limites",
+      "gotk-proxy-cli-llm",
+    ])
+  })
+
+  it("exposes the last update of a revised post", () => {
+    const post = getPostMeta("mon-parcours")
+    expect(post?.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect((post?.updated ?? "").localeCompare(post?.date ?? "")).toBeGreaterThan(0)
+  })
+
   it("slugs are unique", () => {
     const slugs = postsMeta.map((p) => p.slug)
     expect(new Set(slugs).size).toBe(slugs.length)

@@ -45,4 +45,32 @@ test.describe("Positioning", () => {
     await expect(page.getByRole("main")).toContainText("2018")
     await expect(page.getByRole("main")).toContainText("16 ans")
   })
+
+  test("main navigation leads with achievements, without the tech page", async ({ page }) => {
+    await page.goto("/")
+    // The site only has a toggled overlay menu.
+    await page.getByRole("button", { name: "Toggle menu" }).click()
+    await expect(page.getByRole("link", { name: "Réalisations" }).first()).toBeVisible()
+    await expect(page.getByRole("link", { name: "Technologies" })).toHaveCount(0)
+  })
+
+  test("home lists the hand-picked articles", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.locator('a[href="/blog/poc-double-casquette"]')).toBeVisible()
+    await expect(page.locator('a[href="/blog/cheatsheet-debian-ubuntu"]')).toHaveCount(0)
+  })
+
+  test("blog and contact descriptions match the positioning", async ({ page }) => {
+    for (const path of ["/blog", "/contact"]) {
+      await page.goto(path)
+      const desc = await page.locator('meta[name="description"]').getAttribute("content")
+      expect(desc, path).not.toMatch(/full-stack|fullstack/i)
+      expect(desc, path).toMatch(/chef de projet SI/i)
+    }
+  })
+
+  test("achievements are dated", async ({ page }) => {
+    await page.goto("/projets")
+    await expect(page.getByText("Santé · Depuis 2024")).toBeVisible()
+  })
 })

@@ -44,7 +44,7 @@ export async function loader() {
       const ogImage = `${SITE_URL}${ogImageForSlug(p.slug)}`
       return `<url>
   <loc>${url}</loc>
-  <lastmod>${toIso(p.date)}</lastmod>
+  <lastmod>${toIso(p.updated ?? p.date)}</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.7</priority>
   <image:image>

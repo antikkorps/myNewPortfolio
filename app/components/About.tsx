@@ -51,7 +51,11 @@ function CodeParagraphs() {
   return (
     <>
       <p>
-        Le code reste mon moyen de comprendre et de prouver. J&apos;utilise{" "}
+        Le code reste mon moyen de comprendre et de prouver (mes outils sont sur la page{" "}
+        <Link to="/tech-stacks" prefetch="intent" className="link-accent">
+          Technologies
+        </Link>
+        ). J&apos;utilise{" "}
         <External href="https://www.anthropic.com/claude-code">Claude Code</External> au quotidien,
         et j&apos;ai écrit{" "}
         <Link to="/blog/gotk-proxy-cli-llm" prefetch="intent" className="link-accent">
