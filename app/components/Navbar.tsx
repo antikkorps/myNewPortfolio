@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import { AppWindowMac, Blocks, BookOpen, Home, Mail, User } from "lucide-react"
+import { AppWindowMac, BookOpen, Home, Mail, User } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useState } from "react"
 import { useTheme } from "../contexts/ThemeContext"
@@ -11,8 +11,7 @@ const Navbar = () => {
 
   const menuItems = [
     { name: "Accueil", href: "/", icon: Home },
-    { name: "Projets", href: "/projets", icon: AppWindowMac },
-    { name: "Technologies", href: "/tech-stacks", icon: Blocks },
+    { name: "Réalisations", href: "/projets", icon: AppWindowMac },
     { name: "Blog", href: "/blog", icon: BookOpen },
     { name: "À propos", href: "/a-propos", icon: User },
     { name: "Contact", href: "/contact", icon: Mail },
@@ -53,7 +52,7 @@ const Navbar = () => {
             >
               <a href="/" onClick={() => setIsOpen(false)}>
                 <span className="text-neutral-900 dark:text-neutral-100 text-lg sm:text-xl font-bold tracking-wider">
-                  Dev2Go
+                  Franck Vienot
                 </span>
               </a>
             </motion.div>

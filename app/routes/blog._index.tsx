@@ -42,7 +42,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
   const title = `Blog — ${SITE_NAME}`
   const description =
-    "Notes techniques, réflexions métier et carnet de bord d'un développeur web full-stack."
+    "Notes et retours d'expérience d'un chef de projet SI qui code encore : pilotage, adoption de l'IA, santé, souveraineté et outillage."
   const url = `${SITE_URL}/blog`
 
   const itemList = {

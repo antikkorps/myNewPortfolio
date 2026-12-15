@@ -7,7 +7,7 @@ import { PostMeta } from "~/components/blog/PostMeta"
 import { TableOfContents } from "~/components/TableOfContents"
 import { formatDate } from "~/lib/format"
 import { componentForSlug, isComponentReady, preloadComponentForSlug } from "~/lib/posts"
-import { getNeighborsMeta, getPostMeta } from "~/lib/posts-meta.server"
+import { getNeighborsMeta, getPostMeta, lastModified } from "~/lib/posts-meta.server"
 import { breadcrumbJsonLd } from "~/lib/seo"
 import { AUTHOR, ogImageForSlug, SITE_NAME, SITE_URL } from "~/lib/site"
 
@@ -30,6 +30,7 @@ export async function loader({ params }: LoaderFunctionArgs) {
     title: meta.title,
     description: meta.description,
     date: meta.date,
+    modified: lastModified(meta),
     tags: meta.tags ?? [],
     readingTime: meta.readingTime,
     draft: meta.draft === true,
@@ -53,7 +54,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
     headline: data.title,
     description: data.description,
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: new Date(data.modified).toISOString(),
     image: {
       "@type": "ImageObject",
       url: ogImage,

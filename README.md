@@ -1,4 +1,4 @@
-# Dev2Go — portfolio + blog de Franck Vienot
+# Portfolio + blog de Franck Vienot
 
 Production : <https://dev2go.vercel.app>
 
