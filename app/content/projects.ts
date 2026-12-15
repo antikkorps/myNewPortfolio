@@ -13,6 +13,24 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "IQON",
+    description:
+      "Startup d'éducation à l'IA que j'ai cofondée, où je suis Technology Lead : architecture de la plateforme, POC, contribution au business plan et au pitch investisseurs. Plateforme LMS dockerisée en monorepo Nx, en pré-production.",
+    technologies: ["Nx", "TypeScript", "Vue.js", "Astro", "Docker"],
+    status: "wip",
+    year: "2025",
+    liveUrl: "https://iqon-ia.com/",
+    githubUrl: "https://github.com/antikkorps/lms_monorepo",
+  },
+  {
+    title: "Docta-nm",
+    description:
+      "LLM entraîné de zéro avec PyTorch, à mémoire délocalisée dans les sources (PostgreSQL, fichiers) : le cœur ne mémorise aucun fait, il cherche, trie, confronte et répond en citant ses sources. Version 0.0.2 : 83 % de réponses exactes et justifiées sur le jeu de test.",
+    technologies: ["Python", "PyTorch", "PostgreSQL", "LLM"],
+    status: "wip",
+    githubUrl: "https://github.com/antikkorps/docta-nm",
+  },
+  {
     title: "SCS Firearms",
     description:
       "Site e-commerce d'un armurier, secteur ultra réglementé. Nuxt / Fastify, PostgreSQL, paiements Stripe, médias sur bucket Scaleway, authentification TOTP et magic links. Tout est sur mesure, back-office d'administration compris.",
@@ -46,15 +64,6 @@ export const projects: Project[] = [
     status: "live",
     liveUrl: "https://antikkorps.github.io/GoTK/",
     githubUrl: "https://github.com/antikkorps/GoTK",
-  },
-  {
-    title: "LMS Monorepo",
-    description:
-      "Plateforme LMS dockerisée en monorepo Nx (TypeScript, Vue, Astro). En ligne en pré-prod, pas encore basculée en production.",
-    technologies: ["Nx", "TypeScript", "Vue.js", "Astro", "Docker"],
-    status: "live",
-    liveUrl: "https://iqon-ia.com/",
-    githubUrl: "https://github.com/antikkorps/lms_monorepo",
   },
   {
     title: "simpleClone",

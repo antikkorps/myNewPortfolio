@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router"
+import { CvLink } from "./CvLink"
 import { QuickLinks, type QuickLink } from "./QuickLinks"
 
 const ABOUT_LINKS: QuickLink[] = [
@@ -24,10 +25,10 @@ function CareerParagraphs() {
   return (
     <>
       <p>
-        Mon parcours n&apos;est pas linéaire, et c&apos;est ce qui fait ma valeur. École de
-        commerce, puis <Strong>16 ans de management et de relation client</Strong> : direction
-        d&apos;une entreprise de 10 salariés, management d&apos;équipes jusqu&apos;à 10 personnes,
-        animation d&apos;un réseau de prestataires sur 25 départements.
+        Mon parcours n&apos;est pas linéaire, et c&apos;est ce qui fait ma valeur. École de commerce
+        (SKEMA Business School), puis <Strong>16 ans de management et de relation client</Strong> :
+        direction d&apos;une entreprise de 10 salariés, management d&apos;équipes jusqu&apos;à 10
+        personnes, animation d&apos;un réseau de prestataires sur 25 départements.
       </p>
       <p>
         En <Strong>2018</Strong>, reconversion vers le logiciel métier. Pendant six ans dans un
@@ -35,13 +36,26 @@ function CareerParagraphs() {
         déployé et piloté une plateforme utilisée par environ 6 000 apprenants, en tant que DPO
         déclaré à la CNIL.
       </p>
+    </>
+  )
+}
+
+function CurrentRoleParagraphs() {
+  return (
+    <>
       <p>
         Depuis, je pilote des <Strong>projets SI en santé et en formation</Strong>, du cadrage à la
         mise en production, à l&apos;interface des métiers, des équipes techniques et des
-        prestataires. Aujourd&apos;hui, je travaille sur <Strong>LogiBOP</Strong>, logiciel de
-        préparation des interventions chirurgicales en milieu hospitalier, et sur{" "}
+        prestataires. Aujourd&apos;hui, je travaille sur <Strong>LogiBOP</Strong> et{" "}
+        <Strong>SteriBOP</Strong>, logiciels métier en milieu hospitalier, et sur{" "}
         <Strong>l&apos;adoption de l&apos;IA en entreprise</Strong> : réflexion sur les modèles,
-        création des workflows, gouvernance des usages.
+        création des workflows, gouvernance des usages. Depuis 2025, je suis aussi cofondateur et
+        Technology Lead d&apos;<Strong>IQON</Strong>, une startup d&apos;éducation à l&apos;IA.
+      </p>
+      <p>
+        Mon terrain : cadrage, AMOA, cahier des charges, recette, comité de pilotage et conduite du
+        changement, jusqu&apos;à la rédaction d&apos;un Plan d&apos;Assurance Sécurité en contexte
+        HDS. Je prépare le <Strong>titre RNCP de chef de projet SI</Strong> (bac+4, Studi).
       </p>
     </>
   )
@@ -51,7 +65,11 @@ function CodeParagraphs() {
   return (
     <>
       <p>
-        Le code reste mon moyen de comprendre et de prouver. J&apos;utilise{" "}
+        Le code reste mon moyen de comprendre et de prouver (mes outils sont sur la page{" "}
+        <Link to="/tech-stacks" prefetch="intent" className="link-accent">
+          Technologies
+        </Link>
+        ). J&apos;utilise{" "}
         <External href="https://www.anthropic.com/claude-code">Claude Code</External> au quotidien,
         et j&apos;ai écrit{" "}
         <Link to="/blog/gotk-proxy-cli-llm" prefetch="intent" className="link-accent">
@@ -87,10 +105,12 @@ export default function About() {
           <p className="mt-3 text-[15px] text-neutral-600 dark:text-neutral-400">
             Chef de projet SI et adoption IA, basé en France.
           </p>
+          <CvLink className="mt-4" />
         </header>
 
         <div className="space-y-6 text-[17px] leading-relaxed text-neutral-700 dark:text-neutral-300">
           <CareerParagraphs />
+          <CurrentRoleParagraphs />
           <CodeParagraphs />
           <p>
             Ce qui m&apos;intéresse : piloter des produits, des systèmes d&apos;information et

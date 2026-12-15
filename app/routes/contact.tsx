@@ -1,18 +1,18 @@
 import type { ActionFunction, MetaFunction } from "react-router"
 import { Form, useActionData, useNavigation } from "react-router"
-import { Github, Linkedin, Mail, Phone, Send } from "lucide-react"
+import { FileText, Github, Linkedin, Mail, Phone, Send } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { checkRateLimit, getClientIp, isValidEmail, validateMessage } from "~/lib/contact.server"
 import { buildContactMails } from "~/lib/contact-mail"
 import { MailError, sendMail } from "~/lib/mailer.server"
 import { pageMeta } from "~/lib/seo"
-import { AUTHOR } from "~/lib/site"
+import { AUTHOR, CV_URL } from "~/lib/site"
 
 export const meta: MetaFunction = () =>
   pageMeta({
     title: "Contact",
     description:
-      "Contactez Franck Vienot pour discuter d'un projet, d'une mission freelance ou d'une opportunité.",
+      "Contactez Franck Vienot, chef de projet SI : poste, mission de cadrage ou d'adoption de l'IA, projet santé ou simple échange.",
     path: "/contact",
   })
 
@@ -101,6 +101,13 @@ const directLinks = [
     icon: Github,
     external: true,
   },
+  {
+    label: "CV",
+    value: "Télécharger le PDF",
+    href: CV_URL,
+    icon: FileText,
+    external: true,
+  },
   ...(AUTHOR.phone
     ? [
         {
@@ -140,9 +147,9 @@ export default function Contact() {
             Discutons.
           </h1>
           <p className="mt-4 text-[17px] leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Pilotage d&apos;un projet SI, adoption de l&apos;IA, logiciel santé ou simple échange :
-            le plus rapide est l&apos;email. Pour tout ce qui dépasse trois lignes, le formulaire en
-            bas de page passe par la même boîte.
+            Un poste de chef de projet SI ou d&apos;adoption IA, une mission de cadrage, un projet
+            santé ou un simple échange : le plus rapide est l&apos;email. Pour tout ce qui dépasse
+            trois lignes, le formulaire en bas de page passe par la même boîte.
           </p>
         </header>
 

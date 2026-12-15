@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { getNeighborsMeta, getPostMeta, postsMeta, type PostMeta } from "./posts-meta.server"
+import {
+  frontmatterDate,
+  getNeighborsMeta,
+  getPostMeta,
+  lastModified,
+  postsMeta,
+  type PostMeta,
+} from "./posts-meta.server"
 
 describe("postsMeta", () => {
   it("loads at least one post", () => {
@@ -31,6 +38,16 @@ describe("postsMeta", () => {
     for (const p of postsMeta) {
       expect(Number.isNaN(new Date(p.date).getTime())).toBe(false)
     }
+  })
+
+  it("has a home-page selection", () => {
+    expect(postsMeta.some((p) => p.featured)).toBe(true)
+  })
+
+  it("exposes the last update of a revised post", () => {
+    const post = getPostMeta("mon-parcours")
+    expect(post?.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect((post?.updated ?? "").localeCompare(post?.date ?? "")).toBeGreaterThan(0)
   })
 
   it("slugs are unique", () => {
@@ -82,5 +99,28 @@ describe("getNeighborsMeta", () => {
     if (next) {
       expect(next.date.localeCompare(middle.date)).toBeGreaterThanOrEqual(0)
     }
+  })
+})
+
+describe("frontmatterDate", () => {
+  it("keeps a quoted YYYY-MM-DD string", () => {
+    expect(frontmatterDate("2026-12-15")).toBe("2026-12-15")
+  })
+
+  it("accepts the Date YAML produces for an unquoted value", () => {
+    expect(frontmatterDate(new Date("2026-12-15T00:00:00Z"))).toBe("2026-12-15")
+  })
+
+  it("drops invalid or missing values", () => {
+    for (const v of ["2026-13-45", "2026-02-30", "demain", "", undefined, 42]) {
+      expect(frontmatterDate(v), String(v)).toBeUndefined()
+    }
+  })
+})
+
+describe("lastModified", () => {
+  it("prefers the update date, else the publish date", () => {
+    expect(lastModified({ date: "2026-03-22", updated: "2026-12-15" })).toBe("2026-12-15")
+    expect(lastModified({ date: "2026-03-22" })).toBe("2026-03-22")
   })
 })

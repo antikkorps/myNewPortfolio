@@ -1,7 +1,9 @@
 import type { MetaFunction } from "react-router"
 import { Link, useLoaderData } from "react-router"
 import { ArrowRight } from "lucide-react"
+import { CvLink } from "~/components/CvLink"
 import { QuickLinks, type QuickLink } from "~/components/QuickLinks"
+import { pickFeatured } from "~/lib/featured"
 import { formatDate } from "~/lib/format"
 import { postsMeta } from "~/lib/posts-meta.server"
 import { pageMeta } from "~/lib/seo"
@@ -16,7 +18,7 @@ export const meta: MetaFunction = () =>
 
 export async function loader() {
   return {
-    latestArticles: postsMeta.slice(0, 3).map((p) => ({
+    selectedArticles: pickFeatured(postsMeta, 3).map((p) => ({
       slug: p.slug,
       title: p.title,
       description: p.description,
@@ -42,7 +44,7 @@ const HOME_LINKS: QuickLink[] = [
 ]
 
 export default function Index() {
-  const { latestArticles } = useLoaderData<typeof loader>()
+  const { selectedArticles } = useLoaderData<typeof loader>()
 
   return (
     <main className="page-shell pt-24 sm:pt-32">
@@ -75,6 +77,8 @@ export default function Index() {
           docs).
         </p>
 
+        <CvLink className="mt-6" />
+
         <ul className="mt-10 flex flex-wrap gap-2">
           {focusAreas.map((area) => (
             <li
@@ -89,7 +93,7 @@ export default function Index() {
         <section className="mt-20">
           <div className="mb-6 flex items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
             <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-              Derniers articles
+              Articles choisis
             </h2>
             <Link
               to="/blog"
@@ -100,7 +104,7 @@ export default function Index() {
             </Link>
           </div>
           <ul className="space-y-7">
-            {latestArticles.map((post) => (
+            {selectedArticles.map((post) => (
               <li key={post.slug}>
                 <Link to={`/blog/${post.slug}`} prefetch="intent" className="group block">
                   <div className="flex items-baseline gap-3 text-xs uppercase tracking-wider text-neutral-500">

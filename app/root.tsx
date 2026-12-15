@@ -89,6 +89,7 @@ const personJsonLd = {
   email: `mailto:${AUTHOR.email}`,
   image: `${SITE_URL}/favicon.png`,
   jobTitle: SITE_TAGLINE,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "SKEMA Business School" },
   sameAs: [`https://github.com/${AUTHOR.github}`, ...(AUTHOR.linkedin ? [AUTHOR.linkedin] : [])],
   knowsAbout: [
     "Pilotage de projets SI",
