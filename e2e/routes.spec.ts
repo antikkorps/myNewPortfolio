@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 const ROUTES_200 = [
   "/",
   "/projets",
+  "/projets/adoption-ia",
   "/tech-stacks",
   "/a-propos",
   "/contact",

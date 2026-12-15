@@ -24,6 +24,7 @@ function latestChange(): string {
 const STATIC_ENTRIES: SitemapEntry[] = [
   { loc: "/", changefreq: "monthly", priority: "1.0" },
   { loc: "/projets", changefreq: "monthly", priority: "0.8" },
+  { loc: "/projets/adoption-ia", changefreq: "yearly", priority: "0.7" },
   { loc: "/tech-stacks", changefreq: "monthly", priority: "0.6" },
   { loc: "/a-propos", changefreq: "yearly", priority: "0.7" },
   { loc: "/contact", changefreq: "yearly", priority: "0.6" },

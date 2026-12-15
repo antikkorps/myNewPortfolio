@@ -1,6 +1,7 @@
+import { Link } from "react-router"
 import type { Achievement } from "~/content/achievements"
 
-const FIELDS: { key: keyof Achievement; label: string }[] = [
+const FIELDS: { key: "problem" | "role" | "stakeholders" | "result"; label: string }[] = [
   { key: "problem", label: "Problème" },
   { key: "role", label: "Rôle" },
   { key: "stakeholders", label: "Parties prenantes" },
@@ -23,6 +24,15 @@ export function AchievementCard({ achievement }: { achievement: Achievement }) {
           </div>
         ))}
       </dl>
+      {achievement.caseStudy ? (
+        <Link
+          to={achievement.caseStudy}
+          prefetch="intent"
+          className="link-accent mt-3 inline-block text-sm font-medium"
+        >
+          Lire l&apos;étude de cas
+        </Link>
+      ) : null}
     </article>
   )
 }

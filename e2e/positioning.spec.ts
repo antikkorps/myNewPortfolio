@@ -134,4 +134,21 @@ test.describe("Positioning", () => {
     await expect(card.getByRole("link", { name: /Live/ })).toHaveCount(0)
     await expect(page.locator('a[href*="iqon-ia.com"]')).toHaveCount(0)
   })
+
+  test("the AI adoption case study is reachable from its achievement", async ({ page }) => {
+    await page.goto("/projets")
+    await page.getByRole("link", { name: /étude de cas/i }).click()
+    await expect(page).toHaveURL(/\/projets\/adoption-ia$/)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    for (const section of [
+      "Le contexte",
+      "Les options étudiées",
+      "Le démonstrateur",
+      "La décision",
+    ]) {
+      await expect(page.getByRole("heading", { level: 2, name: section })).toBeVisible()
+    }
+    await expect(page.locator('a[href="https://github.com/antikkorps/ownGPT"]')).toBeVisible()
+    await expect(page.locator('a[href="/blog/souverainete-ia-litellm"]').first()).toBeVisible()
+  })
 })
