@@ -68,6 +68,7 @@ priorité.
 
 ## 🐞 Connu / à surveiller
 
+- **ESLint 10 tourne avec deux plugins hors support déclaré** : `eslint-plugin-react` (7.37) et `eslint-plugin-jsx-a11y` (6.10) n'acceptent officiellement qu'ESLint ≤ 9. Les `overrides` de `package.json` lèvent ce blocage ; leurs règles recommandées passent par des shims compatibles, et `test/eslint-config.test.ts` échoue si un plugin cesse de signaler. La version de React est fixée en dur dans `eslint.config.js` (la détection auto appelle une API supprimée en v10). Retirer les `overrides` et revenir à `"detect"` quand les deux plugins publient le support d'ESLint 10.
 - **3 vulns moderate** dans `@vercel/static-config` → `ajv` (transitives de `@vercel/react-router`). **Pas fixable** sans upstream. Acceptable car Vercel-side et build-time only.
 - **`vercel.json`** force `framework: "react-router"`. Si Vercel renomme/retire ce slug, redeploy en échec — fallback : passer le Framework Preset à "Other" depuis le dashboard.
 - Le hack `<a href>` dans `ErrorBoundary` (au lieu de `<Link>`) est un workaround pour un comportement RR7 buggué. À retester quand RR7 sort une release qui patche.
