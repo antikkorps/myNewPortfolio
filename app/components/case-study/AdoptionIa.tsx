@@ -125,8 +125,10 @@ function CostAndDecision() {
       <Section title="La décision">
         <p>
           Le CODIR a retenu l&apos;abonnement ChatGPT, pour la simplicité d&apos;un abonnement
-          unique. C&apos;est un arbitrage légitime : un fournisseur, une facture et aucune
-          exploitation, c&apos;est un vrai avantage pour une structure de cette taille.
+          unique et parce que la formation suivie par les équipes était très centrée sur ce modèle.
+          C&apos;est ce second point qui a fait pencher la balance. L&apos;arbitrage se comprend :
+          un fournisseur, une facture et aucune exploitation, c&apos;est un vrai avantage pour une
+          structure de cette taille.
         </p>
       </Section>
     </>
@@ -140,6 +142,11 @@ function Takeaways() {
         <li>
           <strong>La simplicité est un critère à part entière</strong>, pas un détail : elle doit
           figurer dans la grille dès le départ, au même titre que le coût et la souveraineté.
+        </li>
+        <li>
+          <strong>La formation oriente la décision.</strong> Des équipes formées sur un seul produit
+          le choisissent naturellement : former à une pratique plutôt qu&apos;à un outil, c&apos;est
+          garder les options ouvertes.
         </li>
         <li>
           <strong>Un démonstrateur qui tourne vaut mieux qu&apos;un schéma.</strong> Il montre ce
