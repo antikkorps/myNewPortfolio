@@ -3,6 +3,7 @@ import { createRequire } from "node:module"
 import { Resvg } from "@resvg/resvg-js"
 import type React from "react"
 import satori from "satori"
+import { SITE_NAME } from "./site"
 
 const require = createRequire(import.meta.url)
 
@@ -58,7 +59,7 @@ export async function renderOgPng({ title, subtitle, kicker }: OgInput): Promise
               letterSpacing: "0.1em",
               textTransform: "uppercase",
             },
-            children: kicker ?? "Dev2Go",
+            children: kicker ?? SITE_NAME,
           },
         },
         {

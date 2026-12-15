@@ -1,7 +1,8 @@
 export const SITE_URL = "https://dev2go.vercel.app"
-export const SITE_NAME = "Dev2Go — Franck Vienot"
+export const SITE_NAME = "Franck Vienot"
+export const SITE_TAGLINE = "Chef de projet SI et adoption IA"
 export const SITE_DESCRIPTION =
-  "Portfolio de Franck Vienot, développeur web full-stack. Projets, technologies, articles et contact."
+  "Franck Vienot, chef de projet SI et adoption IA : pilotage de produits, de systèmes d'information et de l'adoption de l'IA en santé et en formation."
 export const AUTHOR = {
   name: "Franck Vienot",
   url: SITE_URL,

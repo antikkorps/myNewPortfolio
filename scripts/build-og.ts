@@ -3,7 +3,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import matter from "gray-matter"
 import { renderOgPng } from "../app/lib/og.server"
-import { SITE_DESCRIPTION, SITE_NAME } from "../app/lib/site"
+import { SITE_DESCRIPTION, SITE_TAGLINE } from "../app/lib/site"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const BLOG_DIR = join(__dirname, "../app/content/blog")
@@ -40,7 +40,7 @@ async function main() {
   const start = Date.now()
 
   const defaultPng = await renderOgPng({
-    title: SITE_NAME,
+    title: SITE_TAGLINE,
     subtitle: SITE_DESCRIPTION,
   })
   await writeFile(join(OUT_DIR, "default.png"), defaultPng)

@@ -1,0 +1,152 @@
+export type Status = "live" | "archived" | "tool" | "wip"
+
+export interface Project {
+  title: string
+  description: string
+  technologies: string[]
+  status: Status
+  liveUrl?: string
+  videoUrl?: string
+  githubUrl?: string
+  year?: string
+}
+
+export const projects: Project[] = [
+  {
+    title: "SCS Firearms",
+    description:
+      "Site e-commerce d'un armurier, secteur ultra réglementé. Nuxt / Fastify, PostgreSQL, paiements Stripe, médias sur bucket Scaleway, authentification TOTP et magic links. Tout est sur mesure, back-office d'administration compris.",
+    technologies: ["Nuxt", "Fastify", "PostgreSQL", "Stripe", "Scaleway", "pnpm"],
+    status: "wip",
+    year: "2026",
+  },
+  {
+    title: "L'Encre Humaine",
+    description:
+      "Site vitrine et boutique d'une consultante RH (conseil & serious games). Nuxt 4 / Nitro, CMS Directus, paiements Stripe Checkout, newsletter en double opt-in. Entièrement dockerisé et auto-hébergé : Caddy (TLS), PostgreSQL, sauvegardes chiffrées vers R2, CI Forgejo.",
+    technologies: ["Nuxt", "Nitro", "Directus", "PostgreSQL", "Stripe", "Docker"],
+    status: "live",
+    liveUrl: "https://encrehumaine.fr",
+    githubUrl: "https://github.com/antikkorps/encre_humaine",
+    year: "2026",
+  },
+  {
+    title: "LogiBOP",
+    description:
+      "Application de préparation des interventions chirurgicales pour environnement hospitalier. Quasar / Express, déployée sur Azure.",
+    technologies: ["Quasar", "Express", "Azure", "Santé"],
+    status: "live",
+    videoUrl: "https://youtu.be/lM4MR00hEQo",
+  },
+  {
+    title: "GoTK",
+    description:
+      "Proxy CLI en Go pour optimiser les sorties de commandes envoyées aux agents LLM. Réduit le bruit (ANSI, dedup, stack traces) avant qu'il n'atteigne le contexte du modèle.",
+    technologies: ["Go", "CLI", "MCP"],
+    status: "live",
+    liveUrl: "https://antikkorps.github.io/GoTK/",
+    githubUrl: "https://github.com/antikkorps/GoTK",
+  },
+  {
+    title: "LMS Monorepo",
+    description:
+      "Plateforme LMS dockerisée en monorepo Nx (TypeScript, Vue, Astro). En ligne en pré-prod, pas encore basculée en production.",
+    technologies: ["Nx", "TypeScript", "Vue.js", "Astro", "Docker"],
+    status: "live",
+    liveUrl: "https://iqon-ia.com/",
+    githubUrl: "https://github.com/antikkorps/lms_monorepo",
+  },
+  {
+    title: "simpleClone",
+    description:
+      "Outil de synchronisation unidirectionnelle de dossiers pour Windows. Surveille un dossier source et réplique automatiquement les changements vers une destination (clé USB, etc.).",
+    technologies: ["Python", "Windows"],
+    status: "tool",
+    githubUrl: "https://github.com/antikkorps/simpleClone",
+  },
+  {
+    title: "auto-ftp",
+    description:
+      "Serveur FTP local zero-config packagé en exécutable Windows unique, conçu pour recevoir des fichiers depuis EasyVIEW tournant dans une VM VirtualBox.",
+    technologies: ["Go", "Wails", "Windows"],
+    status: "tool",
+    githubUrl: "https://github.com/antikkorps/auto-ftp",
+  },
+  {
+    title: "Eli CMS",
+    description:
+      "Headless CMS avec Custom Post Types dynamiques stockés en JSON — zéro migration par nouveau type de contenu. Koa.js + Drizzle (Postgres), front Nuxt 3.",
+    technologies: ["Koa.js", "TypeScript", "PostgreSQL", "Drizzle", "Nuxt 3"],
+    status: "wip",
+    githubUrl: "https://github.com/antikkorps/eli-cms",
+  },
+  {
+    title: "OPEx CRM",
+    description:
+      "CRM pensé pour la gestion des relations avec des établissements médicaux (hôpitaux, cliniques). Monorepo Vue 3 / Vuetify + Koa.js + PostgreSQL.",
+    technologies: ["Vue.js", "Vuetify", "Koa.js", "PostgreSQL", "Socket.io"],
+    status: "wip",
+    githubUrl: "https://github.com/antikkorps/crm_monorepo",
+  },
+  {
+    title: "La Kokosphere",
+    description:
+      "Site pour une hypnothérapeute, Astro + Tailwind + Sanity CMS, déployé sur Netlify.",
+    technologies: ["Astro", "Tailwind", "Sanity CMS"],
+    status: "live",
+    liveUrl: "https://la-kokosphere.fr/",
+    githubUrl: "https://github.com/antikkorps/la_kokosphere",
+  },
+  {
+    title: "Sascha Fait des vidéos",
+    description: "Portfolio pour un vidéaste, Remix + Tailwind, déployé sur Vercel.",
+    technologies: ["Remix", "Tailwind"],
+    status: "live",
+    liveUrl: "https://saschafaitdesvideos.com/",
+    githubUrl: "https://github.com/antikkorps/saschaFaitDesVideos_remix",
+  },
+  {
+    title: "Ancien portfolio",
+    description: "Version précédente du portfolio, faite en Astro.",
+    technologies: ["Astro", "TypeScript"],
+    status: "live",
+    liveUrl: "https://dev2go.netlify.app/",
+    githubUrl: "https://github.com/antikkorps/monPortefolio",
+  },
+  {
+    title: "Le Site de l'asso",
+    description: "Site pour une association fictive — exercice HTML/Bootstrap.",
+    technologies: ["HTML", "Bootstrap"],
+    status: "live",
+    liveUrl: "https://lesitedelasso.netlify.app/",
+    githubUrl: "https://github.com/antikkorps/leSiteDeLasso",
+  },
+  {
+    title: "MaFormationImmo",
+    description: "Site éditorial autour de l'offre de formation en immobilier.",
+    technologies: ["WordPress", "PHP"],
+    status: "archived",
+    videoUrl: "",
+  },
+  {
+    title: "SaveUsLife",
+    description: "Magazine en ligne sur la thématique environnement.",
+    technologies: ["WordPress", "Bootstrap"],
+    status: "live",
+    liveUrl: "https://save-us.life/",
+  },
+  {
+    title: "Nouvelles Donnes Formation",
+    description: "Site vitrine pour une entreprise de formation.",
+    technologies: ["WordPress", "Bootstrap"],
+    status: "archived",
+    videoUrl: "https://youtu.be/Iaf64QI1xPU",
+  },
+  {
+    title: "Nouvelles Donnes corporate",
+    description: "Site corporate Wix/Velo pour une entreprise de formation.",
+    technologies: ["Wix", "Velo"],
+    status: "archived",
+    videoUrl: "https://youtu.be/_UzeCw7OJBA",
+  },
+]

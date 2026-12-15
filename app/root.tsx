@@ -14,7 +14,7 @@ import { Analytics } from "@vercel/analytics/react"
 import CursorHalo from "./components/CursorHalo"
 import Navbar from "./components/Navbar"
 import { ThemeProvider, themeScript } from "./contexts/ThemeContext"
-import { AUTHOR, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site"
+import { AUTHOR, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./lib/site"
 
 // Preload only the latin subset of each variable font so LCP doesn't wait
 // for the 60KB CSS to parse before discovering the woff2. Other subsets
@@ -47,7 +47,7 @@ export const links: LinksFunction = () => [
   {
     rel: "alternate",
     type: "application/rss+xml",
-    title: "Blog — Dev2Go",
+    title: `Blog — ${SITE_NAME}`,
     href: "/blog/rss.xml",
   },
 ]
@@ -88,18 +88,17 @@ const personJsonLd = {
   url: SITE_URL,
   email: `mailto:${AUTHOR.email}`,
   image: `${SITE_URL}/favicon.png`,
-  jobTitle: "Architecte cloud, développeur web full-stack",
+  jobTitle: SITE_TAGLINE,
   sameAs: [`https://github.com/${AUTHOR.github}`, ...(AUTHOR.linkedin ? [AUTHOR.linkedin] : [])],
   knowsAbout: [
-    "Architecture cloud",
+    "Pilotage de projets SI",
+    "Adoption de l'IA en entreprise",
+    "Gouvernance des usages de l'IA",
+    "Gestion de produit",
     "Logiciel santé",
-    "TypeScript",
-    "React Router",
-    "Vue.js",
-    "Go",
-    "Rust",
-    "Self-hosting",
-    "Security by design",
+    "HDS",
+    "RGPD",
+    "Développement web full-stack",
   ],
 }
 
