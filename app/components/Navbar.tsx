@@ -53,7 +53,7 @@ const Navbar = () => {
             >
               <a href="/" onClick={() => setIsOpen(false)}>
                 <span className="text-neutral-900 dark:text-neutral-100 text-lg sm:text-xl font-bold tracking-wider">
-                  Dev2Go
+                  Franck Vienot
                 </span>
               </a>
             </motion.div>

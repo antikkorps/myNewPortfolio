@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test"
+
+// Guards the "chef de projet SI et adoption IA" positioning: the first
+// thing a recruiter reads, and what Google and LinkedIn previews show.
+const TAGLINE = "Chef de projet SI et adoption IA"
+
+test.describe("Positioning", () => {
+  test("home leads with the tagline and points to achievements first", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(TAGLINE)
+    const quickLinks = page.getByRole("navigation", { name: "Liens rapides" }).getByRole("link")
+    await expect(quickLinks.first()).toContainText("Mes réalisations")
+    await expect(page.getByText("TypeScript", { exact: true })).toHaveCount(0)
+  })
+
+  test("site name no longer carries Dev2Go", async ({ page }) => {
+    await page.goto("/")
+    await expect(page).not.toHaveTitle(/Dev2Go/)
+  })
+
+  test("Person JSON-LD carries the new job title", async ({ page }) => {
+    await page.goto("/")
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const person = scripts.map((s) => JSON.parse(s)).find((d) => d["@type"] === "Person")
+    expect(person.jobTitle).toBe(TAGLINE)
+  })
+
+  test("projects page lists achievements before personal projects", async ({ page }) => {
+    await page.goto("/projets")
+    const sections = await page.getByRole("heading", { level: 2 }).allTextContents()
+    expect(sections[0]).toBe("Réalisations")
+    const achievements = page.getByRole("article").filter({ hasText: "Parties prenantes" })
+    await expect(achievements).toHaveCount(4)
+  })
+
+  test("training exercises are gone from the projects page", async ({ page }) => {
+    await page.goto("/projets")
+    await expect(page.getByText("Garage Parrot")).toHaveCount(0)
+    await expect(page.getByText("MyMemory-Nuxt")).toHaveCount(0)
+  })
+
+  test("about page tells the career path, not a developer pitch", async ({ page }) => {
+    await page.goto("/a-propos")
+    await expect(page.getByText("Développeur fullstack basé en France.")).toHaveCount(0)
+    await expect(page.getByRole("main")).toContainText("2018")
+    await expect(page.getByRole("main")).toContainText("16 ans")
+  })
+})

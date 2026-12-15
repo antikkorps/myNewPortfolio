@@ -43,7 +43,7 @@ test.describe("HTTP status", () => {
 test.describe("SEO basics", () => {
   test("home has title, description, canonical", async ({ page }) => {
     await page.goto("/")
-    await expect(page).toHaveTitle(/Dev2Go/)
+    await expect(page).toHaveTitle(/Franck Vienot/)
     const desc = await page.locator('meta[name="description"]').getAttribute("content")
     expect(desc).toBeTruthy()
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href")

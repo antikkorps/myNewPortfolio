@@ -140,9 +140,9 @@ export default function Contact() {
             Discutons.
           </h1>
           <p className="mt-4 text-[17px] leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Mission freelance, projet santé, archi cloud, outillage dev, ou simple échange — le plus
-            rapide est l&apos;email. Pour tout ce qui dépasse trois lignes, le formulaire en bas de
-            page passe par la même boîte.
+            Pilotage d&apos;un projet SI, adoption de l&apos;IA, logiciel santé ou simple échange :
+            le plus rapide est l&apos;email. Pour tout ce qui dépasse trois lignes, le formulaire en
+            bas de page passe par la même boîte.
           </p>
         </header>
 
