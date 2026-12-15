@@ -15,10 +15,11 @@ export default defineConfig([
   includeIgnoreFile(fileURLToPath(new URL(".gitignore", import.meta.url))),
 
   js.configs.recommended,
+  { languageOptions: { globals: globals.browser } },
+  // Node globals only where code actually runs on Node at build or test time.
   {
-    languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
-    },
+    files: ["*.config.{js,ts}", "scripts/**", "test/**", "e2e/**"],
+    languageOptions: { globals: globals.node },
   },
 
   {
@@ -30,8 +31,8 @@ export default defineConfig([
       jsxA11y.flatConfigs.recommended,
     ],
     settings: {
-      // "detect" calls context.getFilename(), removed in ESLint 10. Keep this
-      // in step with the react major/minor in package.json.
+      // "detect" calls context.getFilename(), removed in ESLint 10.
+      // test/eslint-config.test.ts fails when this drifts from installed react.
       react: { version: "19.3" },
       formComponents: ["Form"],
       linkComponents: [

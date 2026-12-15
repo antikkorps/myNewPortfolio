@@ -80,8 +80,8 @@ updates:
         update-types: ["version-update:semver-major"]
 
       # TypeScript 7 (the native compiler port) is not supported by our
-      # toolchain: @typescript-eslint/eslint-plugin caps at `typescript
-      # >=4.8.4 <6.1.0` even on its latest release (8.66.0), and
+      # toolchain: typescript-eslint caps at `typescript >=4.8.4 <6.1.0`
+      # even on its latest release (8.76.0), and
       # @react-router/dev@7 peers on `^5.1.0 || ^6.0.0`. No combination of
       # versions resolves today. Drop this entry once typescript-eslint
       # raises its upper bound, then migrate via the `typescript` group above.
