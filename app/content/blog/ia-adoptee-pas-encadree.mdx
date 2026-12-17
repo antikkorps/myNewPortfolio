@@ -1,0 +1,131 @@
+---
+title: "95 % des grandes entreprises ont déployé l'IA, 10 % savent la protéger"
+description: "Le rapport State of Cybersecurity 2026 d'Accenture chiffre l'écart entre l'adoption de l'IA et son encadrement. Ce que disent vraiment les chiffres, et pourquoi le cadre se pose au démarrage, pas après."
+date: "2026-12-17"
+tags: ["ia", "adoption-ia", "gouvernance", "cybersécurité", "souveraineté"]
+readingTime: 6
+draft: false
+---
+
+import { Note } from "../../components/mdx/Note"
+import { Warning } from "../../components/mdx/Warning"
+
+Accenture a publié le 14 décembre son rapport
+[State of Cybersecurity 2026](https://www.accenture.com/en/insights/security/state-cybersecurity-2026).
+Un chiffre en ressort, et il résume ce que je constate en pilotant l'adoption de l'IA :
+**95 % des grandes entreprises interrogées ont déployé l'IA, et seules 10 % ont les mesures de
+sécurité nécessaires pour l'encadrer.**
+
+L'adoption va vite. L'encadrement ne suit pas. Ce n'est pas une surprise ; c'est la première fois
+que je le vois mesuré à cette échelle.
+
+## Ce que dit le rapport
+
+L'enquête a été menée en août 2026 auprès de **2 275 entreprises** dont le chiffre d'affaires
+dépasse 300 millions de dollars, dans **17 pays** et **18 secteurs**. La France compte
+250 répondants, autant que l'Allemagne. Les personnes interrogées sont des responsables de la
+sécurité (RSSI) pour l'essentiel, et des DSI.
+
+Les chiffres principaux :
+
+| Constat | Part des entreprises |
+| --- | --- |
+| Ont déployé l'IA avancée dans au moins une partie de leur activité | 95 % |
+| Ont une stratégie de cybersécurité adaptée à l'IA | 16 % |
+| Ont les contrôles nécessaires pour protéger leurs déploiements d'IA | 10 % |
+| Voient augmenter les cyberattaques qui s'appuient sur l'IA | 96 % |
+| Ont testé leur capacité à contenir un incident et à s'en remettre | 15 % |
+| Sont au niveau de maturité le plus faible (« Exposed ») | 68 % |
+
+Ce dernier chiffre est celui qui m'inquiète le plus. Il **progresse de cinq points** par rapport
+à 2025. Le rapport classe les entreprises en trois niveaux : « Exposed » (68 %), « Progressing »
+(22 %, en baisse de cinq points) et « Reinvention-Ready » (10 %, inchangé). Pendant que l'adoption
+s'accélère, des entreprises du niveau intermédiaire retombent au plus faible, et le groupe le
+plus avancé ne grossit pas.
+
+## Lire les chiffres correctement
+
+Trois précautions avant d'en tirer des conclusions.
+
+**Il y a deux écarts, pas un.** Le rapport distingue la stratégie (16 % des entreprises ont un
+plan de cybersécurité pensé pour l'IA) et les moyens de l'appliquer (10 % ont les contrôles en
+place). Autrement dit, même parmi celles qui ont un plan, toutes n'ont pas les outils pour le
+tenir.
+
+**C'est du déclaratif, publié par un cabinet qui vend du conseil en cybersécurité.** Ça ne rend
+pas les chiffres faux, mais ça invite à lire les tendances plutôt que les décimales.
+
+**Le rapport ne parle pas de toutes les entreprises.** Ce sont de grandes entreprises, et la
+santé n'y pèse que 50 répondants sur 2 275. Pour une PME ou un établissement de santé, je ne
+m'appuierais pas sur ces chiffres en tant que tels. Mais rien ne laisse penser qu'une structure
+plus petite, avec moins de moyens de sécurité, fasse mieux.
+
+## On adopte d'abord, on contrôle ensuite
+
+Le rapport nomme la cause en une phrase : les entreprises adoptent traditionnellement une
+nouvelle technologie, **puis ajoutent les contrôles après**. Avec un logiciel classique, ça se
+rattrape : l'outil fait ce pour quoi il a été installé, et on peut serrer les boulons plus tard.
+
+Avec l'IA, l'ordre ne tient plus. Un assistant conversationnel reçoit ce que l'utilisateur y
+colle. Un agent lit des documents, utilise des outils et agit sur des systèmes. Le rapport le
+dit sans détour : sans règles communes, chaque équipe adopte l'IA à sa façon, et l'IA acquiert
+du pouvoir dans des coins isolés de l'entreprise, **sans que personne ne voie ni ne porte le
+risque** qui grandit à l'échelle de l'ensemble.
+
+C'est la définition même du shadow AI. Et c'est pour ça que je défends que l'adoption de l'IA
+**se pilote** : une fois que les usages sont installés, le cadre n'est plus une décision, c'est
+une négociation avec chaque équipe.
+
+<Warning>
+  Le rapport ajoute que 81 % des entreprises voient les agents d'IA et les identités non
+  humaines augmenter leur risque d'accès. Un agent qui agit avec le compte d'un collaborateur,
+  c'est un collaborateur de plus, qui travaille vite et que personne n'a recruté.
+</Warning>
+
+## La souveraineté a un prix : les garde-fous
+
+Un autre chiffre du rapport rejoint directement ce que j'écrivais
+[sur la souveraineté de l'IA](/blog/souverainete-ia-litellm) : **84 % des entreprises utilisent
+des modèles ouverts** (open-weight), pour les adapter, maîtriser les coûts et décider où
+résident leurs données. Le rapport note aussi que tous les usages n'ont pas besoin du modèle le
+plus cher, et qu'un mélange de modèles est une option raisonnable.
+
+C'est exactement l'architecture hybride que j'ai défendue. Mais le rapport rappelle la
+contrepartie, et elle est juste : les grands fournisseurs intègrent leurs propres mesures de
+sécurité, alors qu'avec un modèle ouvert, **c'est à l'entreprise de poser les garde-fous**, de
+les tester et de les maintenir. Choisir la souveraineté, c'est aussi choisir de porter cette
+responsabilité. Une passerelle avec des comptes nominatifs et des journaux internes n'est pas un
+luxe dans ce cas : c'est le minimum.
+
+## Ce que j'en retiens pour piloter l'adoption
+
+Le rapport propose six chantiers, pensés pour de grandes directions de la sécurité : Alignment
+(les règles et les responsables), Assurance (sécuriser tout l'écosystème d'IA), Authentication
+(identifier les personnes comme les agents), Acceleration (répondre à la vitesse des attaquants),
+Amplification (outiller les équipes de sécurité) et Anticipation (tester ce qui vient). Le premier
+est celui qui concerne directement un chef de projet : **définir les règles et les responsables
+avant que l'IA ne s'étende**. Concrètement, voici ce que j'en tire.
+
+- **Décider ce que l'IA peut conseiller et ce qu'elle peut faire.** Le rapport le formule comme
+  une décision de direction, et c'est la bonne place : on ne laisse pas chaque équipe fixer le
+  niveau d'autonomie de ses outils.
+- **Un propriétaire pour chaque usage.** Chaque outil, chaque agent a un responsable identifié et
+  un objectif écrit. Sans propriétaire, le risque n'appartient à personne.
+- **Des comptes nominatifs, pas des accès partagés.** Savoir qui utilise quoi, et pouvoir retirer
+  un accès sans couper tout le monde.
+- **Classer les données avant d'ouvrir les outils.** Ce qui peut sortir, ce qui reste chez nous,
+  et vers quel modèle part chaque type de demande.
+- **Former au jugement, pas seulement à l'outil.** Le rapport insiste sur ce point : apprendre à
+  chacun quand faire confiance à un agent, quand l'arrêter et à qui remonter un problème.
+
+<Note>
+  La démarche que j'ai suivie pour cadrer l'adoption de l'IA dans mon entreprise, de l'étude au
+  CODIR jusqu'à la décision, est racontée dans [l'étude de cas](/projets/adoption-ia).
+</Note>
+
+Le chiffre de 95 % dit que l'adoption n'est plus une question. Celui de 10 % dit où se trouve le
+vrai travail. Et celui de 68 %, en hausse, dit que ce travail ne se fera pas tout seul : il faut
+quelqu'un pour le piloter.
+
+Si tu poses ce cadre dans ton organisation, ou si tu as dû le rattraper après coup,
+[écris-moi](/contact) : je suis preneur de tes retours.
